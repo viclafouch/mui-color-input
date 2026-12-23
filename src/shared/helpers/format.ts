@@ -4,7 +4,10 @@ import {
   type TinyColorOptions
 } from '@ctrl/tinycolor'
 import { matchIsString } from '@shared/helpers/string'
-import type { MuiColorInputFormat, MuiColorInputValue } from '../../index.types'
+import type {
+  MuiColorInputFormat,
+  MuiColorInputValue
+} from '@shared/types/mui-color-input'
 
 export function buildValueFromTinyColor(
   tinyColor: TinyColor,
@@ -12,7 +15,8 @@ export function buildValueFromTinyColor(
 ): string {
   return tinyColor.isValid
     ? tinyColor.toString(format)
-    : tinyColor.originalInput.toString()
+    : // oxlint-disable-next-line typescript/no-base-to-string -- onChange already sends this string for an invalid color object
+      tinyColor.originalInput.toString()
 }
 
 export function getSafeTinyColor(

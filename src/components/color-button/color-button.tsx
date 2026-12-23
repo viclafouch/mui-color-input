@@ -1,7 +1,7 @@
 import React from 'react'
 import type { ButtonProps } from '@mui/material/Button'
 import { BG_IMAGE_FALLBACK } from '@shared/constants/styles'
-import { Styled } from './ColorButton.styled'
+import { Styled } from './color-button.styled'
 
 export type ColorButtonProps = Omit<ButtonProps, 'children'> & {
   bgColor: string
@@ -11,15 +11,13 @@ export type ColorButtonProps = Omit<ButtonProps, 'children'> & {
 
 export type ColorButtonElement = (props: ColorButtonProps) => React.ReactNode
 
-const ColorButton = (props: ColorButtonProps) => {
-  const {
-    bgColor,
-    className,
-    disablePopover,
-    isBgColorValid,
-    ...restButtonProps
-  } = props
-
+export const ColorButton = ({
+  bgColor,
+  className,
+  disablePopover,
+  isBgColorValid,
+  ...restButtonProps
+}: ColorButtonProps) => {
   return (
     <Styled.Button
       disableTouchRipple
@@ -35,5 +33,3 @@ const ColorButton = (props: ColorButtonProps) => {
     />
   )
 }
-
-export default ColorButton

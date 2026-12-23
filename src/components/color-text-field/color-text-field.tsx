@@ -3,10 +3,12 @@ import TextField, { type TextFieldProps } from '@mui/material/TextField'
 
 type ColorTextFieldProps = TextFieldProps
 
-const ColorTextField = React.forwardRef(
-  (props: ColorTextFieldProps, ref: React.ForwardedRef<HTMLDivElement>) => {
-    const { className, ...restTextFieldProps } = props
-
+// oxlint-disable-next-line viclafouch/no-forward-ref -- React 18 is a supported peer
+export const ColorTextField = React.forwardRef(
+  (
+    { className, ...restTextFieldProps }: ColorTextFieldProps,
+    ref: React.ForwardedRef<HTMLDivElement>
+  ) => {
     return (
       <TextField
         className={`MuiColorInput-TextField ${className || ''}`}
@@ -16,5 +18,3 @@ const ColorTextField = React.forwardRef(
     )
   }
 )
-
-export default ColorTextField

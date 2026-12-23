@@ -11,7 +11,7 @@ A color input designed for the React library MUI built with TinyColor, published
 ## Commands
 
 - `pnpm build` — Build the library
-- `pnpm lint` — TypeScript check + ESLint
+- `pnpm lint` — TypeScript check + Oxlint
 - `pnpm test` — Run tests with Vitest
 - `pnpm storybook` — Local Storybook dev server
 - `pnpm release -- --release-as major|minor|patch` — Bump version with standard-version

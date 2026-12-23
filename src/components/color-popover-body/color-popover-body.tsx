@@ -1,12 +1,20 @@
 import React from 'react'
-import AlphaSlider from '@components/AlphaSlider/AlphaSlider'
-import ColorSpace from '@components/ColorSpace/ColorSpace'
-import HueSlider from '@components/HueSlider/HueSlider'
+import { AlphaSlider } from '@components/alpha-slider/alpha-slider'
+import { ColorSpace } from '@components/color-space/color-space'
+import { HueSlider } from '@components/hue-slider/hue-slider'
 import { type HSV, type Numberify, TinyColor } from '@ctrl/tinycolor'
 import Box from '@mui/material/Box'
+import {
+  FULL_HUE_DEGREES,
+  MAX_HUE_DEGREES,
+  PERCENT
+} from '@shared/constants/color'
 import { buildValueFromTinyColor } from '@shared/helpers/format'
 import { clamp, matchIsNumber } from '@shared/helpers/number'
-import type { MuiColorInputFormat, MuiColorInputProps } from '../../index.types'
+import type {
+  MuiColorInputFormat,
+  MuiColorInputProps
+} from '@shared/types/mui-color-input'
 
 type ColorPopoverBodyProps = {
   currentColor: TinyColor
@@ -15,8 +23,12 @@ type ColorPopoverBodyProps = {
   onChange: (value: string) => void
 }
 
-const ColorPopoverBody = (props: ColorPopoverBodyProps) => {
-  const { currentColor, format, onChange, isAlphaHidden } = props
+export const ColorPopoverBody = ({
+  currentColor,
+  format,
+  onChange,
+  isAlphaHidden
+}: ColorPopoverBodyProps) => {
   const [currentHsv, setCurrentHsv] = React.useState<Numberify<HSV>>(
     currentColor.toHsv()
   )
@@ -26,7 +38,7 @@ const ColorPopoverBody = (props: ColorPopoverBodyProps) => {
       return
     }
 
-    const newHue = clamp((360 * hue) / 100, 0, 359)
+    const newHue = clamp((FULL_HUE_DEGREES * hue) / PERCENT, 0, MAX_HUE_DEGREES)
     setCurrentHsv((prevState) => {
       return {
         ...prevState,
@@ -81,7 +93,7 @@ const ColorPopoverBody = (props: ColorPopoverBodyProps) => {
           step={1}
           onChange={handleChangeHue}
           aria-label="hue"
-          value={(currentHsv.h * 100) / 360}
+          value={(currentHsv.h * PERCENT) / FULL_HUE_DEGREES}
         />
       </Box>
       {!isAlphaHidden ? (
@@ -100,5 +112,3 @@ const ColorPopoverBody = (props: ColorPopoverBodyProps) => {
     </Box>
   )
 }
-
-export default ColorPopoverBody

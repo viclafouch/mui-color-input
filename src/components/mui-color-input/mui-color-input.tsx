@@ -1,8 +1,8 @@
 import React from 'react'
-import ColorButton from '@components/ColorButton/ColorButton'
-import ColorPopover from '@components/ColorPopover/ColorPopover'
-import ColorPopoverBody from '@components/ColorPopoverBody/ColorPopoverBody'
-import ColorTextField from '@components/ColorTextField/ColorTextField'
+import { ColorButton } from '@components/color-button/color-button'
+import { ColorPopoverBody } from '@components/color-popover-body/color-popover-body'
+import { ColorPopover } from '@components/color-popover/color-popover'
+import { ColorTextField } from '@components/color-text-field/color-text-field'
 import { TinyColor } from '@ctrl/tinycolor'
 import type { TextFieldProps } from '@mui/material'
 import InputAdornment from '@mui/material/InputAdornment'
@@ -15,29 +15,12 @@ import {
 } from '@shared/helpers/format'
 import { assocRefToPropRef } from '@shared/helpers/ref'
 import type {
-  MuiColorButtonProps,
-  MuiColorInputColors,
-  MuiColorInputFormat,
   MuiColorInputProps,
   MuiColorInputValue
-} from './index.types'
+} from '@shared/types/mui-color-input'
 
-export type {
-  MuiColorButtonProps,
-  MuiColorInputColors,
-  MuiColorInputFormat,
-  MuiColorInputProps,
-  MuiColorInputValue,
-  TinyColor
-}
-
-export { ColorButton as MuiColorInputButton }
-
-export function matchIsValidColor(color: MuiColorInputValue): boolean {
-  return new TinyColor(color).isValid
-}
-
-const MuiColorInput = React.forwardRef(
+// oxlint-disable-next-line viclafouch/no-forward-ref -- React 18 is a supported peer
+export const MuiColorInput = React.forwardRef(
   (
     {
       value,
@@ -54,7 +37,7 @@ const MuiColorInput = React.forwardRef(
     propRef: MuiColorInputProps['ref']
   ) => {
     const { onBlur, slotProps, ...restTextFieldProps } = restProps
-    const { onClose, ...restPopoverProps } = PopoverProps || {}
+    const { onClose, ...restPopoverProps } = PopoverProps ?? {}
     const isDisabled = restTextFieldProps.disabled || false
     const textFieldRef = React.useRef<HTMLDivElement | null>(null)
     const inputRef = React.useRef<HTMLInputElement | null>(null)
@@ -68,9 +51,7 @@ const MuiColorInput = React.forwardRef(
     const [previousValue, setPreviousValue] =
       React.useState<MuiColorInputValue>(value)
 
-    const handleClick = (
-      event: React.MouseEvent<HTMLButtonElement, MouseEvent>
-    ) => {
+    const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
       event.preventDefault()
       event.stopPropagation()
 
@@ -116,7 +97,7 @@ const MuiColorInput = React.forwardRef(
       })
     }
 
-    const handleBlur = (event: React.FocusEvent<HTMLInputElement, Element>) => {
+    const handleBlur = (event: React.FocusEvent<HTMLInputElement>) => {
       onBlur?.(event)
       const tinyColorOfInputValue = new TinyColor(inputValue)
 
@@ -171,7 +152,6 @@ const MuiColorInput = React.forwardRef(
         setPreviousValue(newValue)
         setInputValue(newValue)
       }
-      // eslint-disable-next-line react-hooks/exhaustive-deps -- inputValue is intentionally excluded to avoid loops
     }, [value, previousValue, currentFormat])
 
     const handlePopoverChange = (newValue: string) => {
@@ -201,20 +181,18 @@ const MuiColorInput = React.forwardRef(
           disablePopover={disablePopover || false}
           component={disablePopover ? 'span' : undefined}
           bgColor={currentTinyColor.toString()}
-          isBgColorValid={Boolean(
-            inputValue !== '' && currentTinyColor.isValid
-          )}
+          isBgColorValid={inputValue !== '' && currentTinyColor.isValid}
           onClick={disablePopover ? undefined : handleClick}
         />
       </InputAdornment>
     )
 
-    const { input, ...restSlotProps } = slotProps || {}
+    const { input, ...restSlotProps } = slotProps ?? {}
 
     const inputSlotProps: NonNullable<TextFieldProps['slotProps']>['input'] = {
       startAdornment: adornmentPosition === 'start' ? colorButton : undefined,
       endAdornment: adornmentPosition === 'end' ? colorButton : undefined,
-      // eslint-disable-next-line @typescript-eslint/no-misused-spread -- spreading MUI slot props which may be a function or object
+      // oxlint-disable-next-line typescript/no-misused-spread -- MUI types a slot prop as an object or a function, and only the object form is supported
       ...input
     }
 
@@ -257,5 +235,3 @@ const MuiColorInput = React.forwardRef(
     )
   }
 )
-
-export { MuiColorInput }

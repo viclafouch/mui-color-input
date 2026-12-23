@@ -1,12 +1,13 @@
 import React from 'react'
 import type { SliderProps } from '@mui/material/Slider'
-import { Styled } from './HueSlider.styled'
+import { Styled } from './hue-slider.styled'
 
 type HueSliderProps = SliderProps
 
-const HueSlider = (props: HueSliderProps) => {
-  const { className, ...restSliderProps } = props
-
+export const HueSlider = ({
+  className,
+  ...restSliderProps
+}: HueSliderProps) => {
   return (
     <Styled.Slider
       className={`MuiColorInput-HueSlider ${className || ''}`}
@@ -14,5 +15,3 @@ const HueSlider = (props: HueSliderProps) => {
     />
   )
 }
-
-export default HueSlider

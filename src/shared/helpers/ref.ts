@@ -1,9 +1,9 @@
 import type React from 'react'
 import { matchIsObject } from './object'
 
-export function assocRefToPropRef<T extends Element | null>(
-  ref: T,
-  propRef: React.Ref<T> | undefined
+export function assocRefToPropRef<TElement extends Element | null>(
+  ref: TElement,
+  propRef: React.Ref<TElement> | undefined
 ): void {
   if (typeof propRef === 'function') {
     propRef(ref)

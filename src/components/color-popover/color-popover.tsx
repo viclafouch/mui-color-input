@@ -1,13 +1,13 @@
 import React from 'react'
 import Popover, { type PopoverProps } from '@mui/material/Popover'
-import { Styled } from './ColorPopover.styled'
+import { Styled } from './color-popover.styled'
 
 type ColorPopoverProps = PopoverProps & {
-  position?: 'start' | 'end'
   children: React.ReactNode
+  position?: 'start' | 'end'
 }
 
-const ColorPopover = ({
+export const ColorPopover = ({
   children,
   className,
   position = 'start',
@@ -30,5 +30,3 @@ const ColorPopover = ({
     </Popover>
   )
 }
-
-export default ColorPopover

@@ -8,8 +8,12 @@ import {
   type MuiColorInputProps
 } from './index'
 
-const MuiColorInputWrapper = (props: Partial<MuiColorInputProps>) => {
-  const { onChange, ...rest } = props
+type MuiColorInputWrapperProps = Partial<MuiColorInputProps>
+
+const MuiColorInputWrapper = ({
+  onChange,
+  ...rest
+}: MuiColorInputWrapperProps) => {
   const [state, setState] = React.useState('')
 
   const handleChange = (newValue: string, colors: MuiColorInputColors) => {
@@ -27,15 +31,17 @@ const MuiColorInputWrapper = (props: Partial<MuiColorInputProps>) => {
   )
 }
 
+type FormatSwitcherProps = {
+  initialValue: string
+  initialFormat: MuiColorInputFormat
+  nextFormat: MuiColorInputFormat
+}
+
 const FormatSwitcher = ({
   initialValue,
   initialFormat,
   nextFormat
-}: {
-  initialValue: string
-  initialFormat: MuiColorInputFormat
-  nextFormat: MuiColorInputFormat
-}) => {
+}: FormatSwitcherProps) => {
   const [format, setFormat] = React.useState(initialFormat)
 
   return (
@@ -43,7 +49,6 @@ const FormatSwitcher = ({
       <MuiColorInput value={initialValue} format={format} />
       <button
         type="button"
-        data-testid="switch-format"
         onClick={() => {
           setFormat(nextFormat)
         }}
@@ -59,13 +64,13 @@ describe('components/MuiColorInput', () => {
     vi.restoreAllMocks()
   })
 
-  test('should render a text input with a color button', () => {
+  it('should render a text input with a color button', () => {
     render(<MuiColorInputWrapper />)
 
     expect(screen.getByRole('textbox')).toBeInTheDocument()
   })
 
-  test('should reformat the displayed value when the format prop changes', async () => {
+  it('should reformat the displayed value when the format prop changes', async () => {
     const user = userEvent.setup()
 
     render(
@@ -79,7 +84,7 @@ describe('components/MuiColorInput', () => {
     const input = screen.getByRole('textbox')
     expect(input).toHaveValue('#ff0000')
 
-    await user.click(screen.getByTestId('switch-format'))
+    await user.click(screen.getByRole('button', { name: 'Switch' }))
 
     await waitFor(() => {
       expect(input).toHaveValue('rgb(255, 0, 0)')

@@ -1,21 +1,22 @@
-export const KEYBOARD_KEY: Record<string, KeyboardEvent['key']> = {
+export const KEYBOARD_KEY = {
   up: 'ArrowUp',
   down: 'ArrowDown',
   left: 'ArrowLeft',
   right: 'ArrowRight'
-}
+} as const satisfies Record<string, KeyboardEvent['key']>
 
-type ArrowColorSpace = {
-  [key in (typeof KEYBOARD_KEY)[keyof typeof KEYBOARD_KEY]]: {
+type ArrowColorSpace = Record<
+  (typeof KEYBOARD_KEY)[keyof typeof KEYBOARD_KEY],
+  {
     type: 'hsvS' | 'hsvV'
     value: 1 | -1
   }
-}
+>
 
 export const ARROW_COLOR_SPACE: ArrowColorSpace = {
   ArrowUp: {
     type: 'hsvV',
-    value: +1
+    value: 1
   },
   ArrowDown: {
     type: 'hsvV',
@@ -27,6 +28,6 @@ export const ARROW_COLOR_SPACE: ArrowColorSpace = {
   },
   ArrowRight: {
     type: 'hsvS',
-    value: +1
+    value: 1
   }
 }

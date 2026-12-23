@@ -4,7 +4,7 @@ export function getNewThumbPosition(
   colorSpace: HTMLDivElement,
   clientX: number,
   clientY: number
-): { x: number; y: number } {
+) {
   const boundingClientRect = colorSpace.getBoundingClientRect()
   const positionX = clientX - boundingClientRect.left
   const positionY = clientY - boundingClientRect.top

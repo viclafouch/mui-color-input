@@ -1,7 +1,7 @@
 import type {
   ColorButtonElement,
   ColorButtonProps
-} from '@components/ColorButton/ColorButton'
+} from '@components/color-button/color-button'
 import type {
   ColorFormats,
   ColorInput as MuiColorInputValue
@@ -38,7 +38,7 @@ export type MuiColorInputColors = {
   hex8: string
 }
 
-// eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- interface required for consumer declaration merging
+// oxlint-disable-next-line typescript/consistent-type-definitions -- a consumer extends this interface through declaration merging
 export interface MuiColorInputProps extends TextFieldProps {
   value: MuiColorInputValue
   adornmentPosition?: 'start' | 'end'

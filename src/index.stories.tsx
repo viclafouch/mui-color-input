@@ -1,6 +1,6 @@
 import React from 'react'
 import { action } from 'storybook/actions'
-import type { ColorButtonProps } from '@components/ColorButton/ColorButton'
+import type { ColorButtonProps } from '@components/color-button/color-button'
 import { Button, createTheme, Icon, ThemeProvider } from '@mui/material'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
@@ -16,9 +16,9 @@ const meta = {
 
 export default meta
 
-const CustomAdornment = (props: ColorButtonProps) => {
-  const { onClick, bgColor } = props
+type CustomAdornmentProps = ColorButtonProps
 
+const CustomAdornment = ({ onClick, bgColor }: CustomAdornmentProps) => {
   return (
     <Button sx={{ backgroundColor: bgColor }} onClick={onClick}>
       <Icon />
