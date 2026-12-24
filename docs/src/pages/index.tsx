@@ -1,16 +1,16 @@
 import React from 'react'
-import clsx from 'clsx'
-import type { MuiColorInputValue } from 'mui-color-input'
-import { MuiColorInput } from 'mui-color-input'
+import { clsx } from 'clsx'
+import { type MuiColorInputValue, MuiColorInput } from 'mui-color-input'
 import Link from '@docusaurus/Link'
+import useBaseUrl from '@docusaurus/useBaseUrl'
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
-import DocusaurusImageUrl from '@site/static/img/logo.jpg'
 import Layout from '@theme/Layout'
+import '@site/src/css/index.css'
 import styles from './index.module.css'
-import '../css/index.css'
 
 const HomepageHeader = () => {
   const { siteConfig } = useDocusaurusContext()
+  const logoUrl = useBaseUrl('/img/logo.jpg')
   const [color, setColor] = React.useState<MuiColorInputValue>(
     'rgba(234, 18, 18, 0.87)'
   )
@@ -22,11 +22,7 @@ const HomepageHeader = () => {
   return (
     <header className={clsx('hero hero--primary', styles.heroBanner)}>
       <div className="container">
-        <img
-          src={DocusaurusImageUrl as string}
-          width={100}
-          alt="MUI color input"
-        />
+        <img src={logoUrl} width={100} alt="MUI color input" />
         <h1 className="hero__title">{siteConfig.title}</h1>
         <p className={clsx('hero__subtitle', styles.subtitle)}>
           A color input designed for the React library{' '}
@@ -70,4 +66,5 @@ const Home = () => {
   )
 }
 
+// oxlint-disable-next-line import/no-default-export -- Docusaurus reads the default export of a page
 export default Home

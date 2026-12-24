@@ -65,6 +65,17 @@ export default nextConfig
 
 ## [Documentation](https://viclafouch.github.io/mui-color-input/)
 
+## Migrate from v9 to v10
+
+The components, their props and the exported names do not change.
+
+- The published file is now `dist/index.js`. An import of `mui-color-input` stays the same. An import of `mui-color-input/dist/mui-color-input.es.js` must become `mui-color-input`.
+- `package.json` has no `main` field anymore, only `exports`. A tool that does not read `exports`, such as webpack 4, no longer finds the package.
+- `@ctrl/tinycolor` is no longer copied into the published file. Your package manager installs it, and your app shares one copy of it.
+- A `TinyColor` object that holds an invalid color now counts as invalid, in `value` and in `matchIsValidColor`.
+- The published file is no longer minified: the bundler of your app does it.
+- The package declares `sideEffects: false`, so a bundler drops what your app does not use.
+
 ## Changelog
 
 Go to [GitHub Releases](https://github.com/viclafouch/mui-color-input/releases)

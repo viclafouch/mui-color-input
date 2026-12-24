@@ -14,10 +14,8 @@ import {
   stringifyInputValue
 } from '@shared/helpers/format'
 import { assocRefToPropRef } from '@shared/helpers/ref'
-import type {
-  MuiColorInputProps,
-  MuiColorInputValue
-} from '@shared/types/mui-color-input'
+import { useInputValue } from '@shared/hooks/use-input-value'
+import type { MuiColorInputProps } from '@shared/types/mui-color-input'
 
 // oxlint-disable-next-line viclafouch/no-forward-ref -- React 18 is a supported peer
 export const MuiColorInput = React.forwardRef(
@@ -46,10 +44,10 @@ export const MuiColorInput = React.forwardRef(
     const currentTinyColor = getSafeTinyColor(value, {
       format: currentFormat
     })
-    const [inputValue, setInputValue] =
-      React.useState<MuiColorInputValue>(value)
-    const [previousValue, setPreviousValue] =
-      React.useState<MuiColorInputValue>(value)
+    const { inputValue, setInputValue, setPreviousValue } = useInputValue(
+      value,
+      currentFormat
+    )
 
     const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
       event.preventDefault()
@@ -119,40 +117,6 @@ export const MuiColorInput = React.forwardRef(
         )
       }
     }
-
-    const previousFormatRef = React.useRef(currentFormat)
-
-    React.useEffect(() => {
-      const isFormatChanged = previousFormatRef.current !== currentFormat
-      previousFormatRef.current = currentFormat
-
-      if (isFormatChanged) {
-        const tinyColor = getSafeTinyColor(inputValue)
-
-        if (tinyColor.isValid) {
-          const reformatted = buildValueFromTinyColor(tinyColor, currentFormat)
-          setInputValue(reformatted)
-          setPreviousValue(reformatted)
-        }
-      }
-
-      if (value === previousValue) {
-        return
-      }
-
-      const valueTinyColor = getSafeTinyColor(value)
-      const previousTinyColor = getSafeTinyColor(previousValue)
-      const isSameColor =
-        valueTinyColor.isValid && previousTinyColor.isValid
-          ? valueTinyColor.equals(previousTinyColor)
-          : false
-
-      if (!isSameColor) {
-        const newValue = valueTinyColor.originalInput
-        setPreviousValue(newValue)
-        setInputValue(newValue)
-      }
-    }, [value, previousValue, currentFormat])
 
     const handlePopoverChange = (newValue: string) => {
       setInputValue(newValue)
