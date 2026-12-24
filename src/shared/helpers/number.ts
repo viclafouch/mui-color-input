@@ -1,20 +1,15 @@
-export function clamp(value: number, min: number, max: number): number {
-  return Math.max(min, Math.min(value, max))
+export function clampFromZero(value: number, max: number): number {
+  return Math.max(0, Math.min(value, max))
 }
 
 export function matchIsNumber(value: unknown): value is number {
   return typeof value === 'number'
 }
 
-export function round(
-  value: number,
-  minimumFractionDigits?: number,
-  maximumFractionDigits?: number
-): number {
+export function roundToInteger(value: number): number {
   const formattedValue = value.toLocaleString('en', {
     useGrouping: false,
-    minimumFractionDigits,
-    maximumFractionDigits
+    maximumFractionDigits: 0
   })
 
   return Number(formattedValue)
