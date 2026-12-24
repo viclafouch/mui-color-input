@@ -10,7 +10,7 @@ import {
   PERCENT
 } from '@shared/constants/color'
 import { buildValueFromTinyColor } from '@shared/helpers/format'
-import { clamp, matchIsNumber } from '@shared/helpers/number'
+import { clampFromZero, matchIsNumber } from '@shared/helpers/number'
 import type {
   MuiColorInputFormat,
   MuiColorInputProps
@@ -38,7 +38,10 @@ export const ColorPopoverBody = ({
       return
     }
 
-    const newHue = clamp((FULL_HUE_DEGREES * hue) / PERCENT, 0, MAX_HUE_DEGREES)
+    const newHue = clampFromZero(
+      (FULL_HUE_DEGREES * hue) / PERCENT,
+      MAX_HUE_DEGREES
+    )
     setCurrentHsv((prevState) => {
       return {
         ...prevState,

@@ -1,4 +1,4 @@
-import { clamp } from './number'
+import { clampFromZero } from './number'
 
 export function getNewThumbPosition(
   colorSpace: HTMLDivElement,
@@ -10,7 +10,7 @@ export function getNewThumbPosition(
   const positionY = clientY - boundingClientRect.top
 
   return {
-    x: clamp(positionX / boundingClientRect.width, 0, 1),
-    y: clamp(1 - positionY / boundingClientRect.height, 0, 1)
+    x: clampFromZero(positionX / boundingClientRect.width, 1),
+    y: clampFromZero(1 - positionY / boundingClientRect.height, 1)
   }
 }

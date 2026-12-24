@@ -2,16 +2,27 @@ import React from 'react'
 import { action } from 'storybook/actions'
 import type { ColorButtonProps } from '@components/color-button/color-button'
 import { Button, createTheme, Icon, ThemeProvider } from '@mui/material'
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Decorator, Meta, StoryFn } from '@storybook/react-vite'
 import {
   MuiColorInput,
   type MuiColorInputProps,
   type MuiColorInputValue
 } from './index'
 
+const theme = createTheme()
+
+const withTheme: Decorator = (Story) => {
+  return (
+    <ThemeProvider theme={theme}>
+      <Story />
+    </ThemeProvider>
+  )
+}
+
 const meta = {
   title: 'MuiColorInput',
-  component: MuiColorInput
+  component: MuiColorInput,
+  decorators: [withTheme]
 } satisfies Meta<typeof MuiColorInput>
 
 export default meta
@@ -26,7 +37,7 @@ const CustomAdornment = ({ onClick, bgColor }: CustomAdornmentProps) => {
   )
 }
 
-export const PrimaryLeft: StoryObj<typeof MuiColorInput> = () => {
+export const PrimaryLeft: StoryFn<typeof MuiColorInput> = () => {
   const [value, setValue] = React.useState<MuiColorInputValue>('')
 
   const handleChange = (
@@ -47,19 +58,7 @@ export const PrimaryLeft: StoryObj<typeof MuiColorInput> = () => {
   )
 }
 
-PrimaryLeft.decorators = [
-  (Story) => {
-    const theme = createTheme()
-
-    return (
-      <ThemeProvider theme={theme}>
-        <Story />
-      </ThemeProvider>
-    )
-  }
-]
-
-export const PrimaryRight: StoryObj<typeof MuiColorInput> = () => {
+export const PrimaryRight: StoryFn<typeof MuiColorInput> = () => {
   const [value, setValue] = React.useState<MuiColorInputValue>('black')
 
   const handleChange = (
@@ -81,19 +80,7 @@ export const PrimaryRight: StoryObj<typeof MuiColorInput> = () => {
   )
 }
 
-PrimaryRight.decorators = [
-  (Story) => {
-    const theme = createTheme()
-
-    return (
-      <ThemeProvider theme={theme}>
-        <Story />
-      </ThemeProvider>
-    )
-  }
-]
-
-export const CustomButton: StoryObj<typeof MuiColorInput> = () => {
+export const CustomButton: StoryFn<typeof MuiColorInput> = () => {
   const [value, setValue] = React.useState<MuiColorInputValue>('black')
 
   const handleChange = (
@@ -114,15 +101,3 @@ export const CustomButton: StoryObj<typeof MuiColorInput> = () => {
     />
   )
 }
-
-CustomButton.decorators = [
-  (Story) => {
-    const theme = createTheme()
-
-    return (
-      <ThemeProvider theme={theme}>
-        <Story />
-      </ThemeProvider>
-    )
-  }
-]

@@ -3,7 +3,7 @@ import type { HSV, Numberify } from '@ctrl/tinycolor'
 import { PERCENT } from '@shared/constants/color'
 import { ARROW_COLOR_SPACE } from '@shared/constants/event'
 import { matchIsArrowKey } from '@shared/helpers/event'
-import { clamp, round } from '@shared/helpers/number'
+import { clampFromZero, roundToInteger } from '@shared/helpers/number'
 import { getNewThumbPosition } from '@shared/helpers/space'
 import { useEvent } from '@shared/hooks/use-event'
 import { Styled } from './color-space.styled'
@@ -79,9 +79,8 @@ export const ColorSpace = ({ hsv, onChange, currentHue }: ColorSpaceProps) => {
       const { type, value } = ARROW_COLOR_SPACE[event.key]
       const step = event.shiftKey ? SHIFT_KEY_STEPS_COUNT : 1
       const previousHsvTypeValue = type === 'hsvS' ? hsv.s : hsv.v
-      const newHsvTypeValue = clamp(
+      const newHsvTypeValue = clampFromZero(
         previousHsvTypeValue + value * step * KEYBOARD_STEP,
-        0,
         1
       )
       setIsActive(true)
@@ -106,11 +105,7 @@ export const ColorSpace = ({ hsv, onChange, currentHue }: ColorSpaceProps) => {
       }}
       // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role, jsx-a11y/role-has-required-aria-props -- the published DOM is a div that moves on two axes
       role="slider"
-      aria-valuetext={`Saturation ${round(
-        saturationInPercent,
-        0,
-        0
-      )}%, Brightness ${round(valueInPercent, 0, 0)}%`}
+      aria-valuetext={`Saturation ${roundToInteger(saturationInPercent)}%, Brightness ${roundToInteger(valueInPercent)}%`}
       onKeyDown={handleKeyDown}
       tabIndex={0}
     >
