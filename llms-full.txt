@@ -66,7 +66,7 @@ HSL and HSV both require either 0%-100% or 0-1 for the `S`/`L`/`V` properties. T
 
 RGB input requires either 0-255 or 0%-100%.
 
-Source : https://github.com/scttcper/tinycolor#accepted-string-input
+Source: https://github.com/scttcper/tinycolor#accepted-string-input
 
 Here are some examples of string input:
 
@@ -110,16 +110,14 @@ Here are some examples of string input:
 
 ### `onChange`
 
-- Default: `undefined`
 - Type: `(color: string, colors: MuiColorInputColors) => void`
+- Default: `undefined`
 
 Gets called once the user updates the color value.
 
 The callback gives you **2 parameters**:
   1. The new color [value](#value) stringified
   2. An object of the color value in different formats stringified (`hex`, `hex8`, `hsl`, `hsv`, `rgb`)
-
-Example:
 
 ```tsx
 const handleChange = (color, colors) => {
@@ -153,8 +151,8 @@ The form receives the color in the [`format`](#format) of the component.
 
 ### `format`
 
-- Default: `"rgb"`
 - Type: `MuiColorInputFormat`
+- Default: `"rgb"`
 
 The format to use for the color [value](#value). The first parameter of `onChange` respects this format.
 
@@ -170,8 +168,8 @@ The format to use for the color [value](#value). The first parameter of `onChang
 
 ### `fallbackValue`
 
-- Default: `undefined`
 - Type: `MuiColorInputValue`
+- Default: `undefined`
 
 A fallback color [value](#value) that replaces an invalid color when the input loses the focus. Without it, the invalid text stays.
 
@@ -185,10 +183,10 @@ A fallback color [value](#value) that replaces an invalid color when the input l
 
 ### `hideAlpha`
 
-- Default: `false`
 - Type: `boolean`
+- Default: `false`
 
-Whether to hide the slider of the color's alpha channel.
+Hides the slider of the alpha channel.
 
 ```tsx
 <MuiColorInput hideAlpha />
@@ -196,8 +194,8 @@ Whether to hide the slider of the color's alpha channel.
 
 ### `adornmentPosition`
 
-- Default: `"start"`
 - Type: `"start" | "end"`
+- Default: `"start"`
 
 The position of the color button adornment relative to the text input.
 
@@ -207,10 +205,10 @@ The position of the color button adornment relative to the text input.
 
 ### `disablePopover`
 
-- Default: `false`
 - Type: `boolean`
+- Default: `false`
 
-Whether to disable the color picker popover. When set to `true`, clicking the color button will not open the popover.
+Removes the picker. The color is an image, not a button.
 
 ```tsx
 <MuiColorInput disablePopover />
@@ -377,8 +375,6 @@ declare module '@mui/material/styles' {
 
 `MuiColorInput` also accepts the props of the MUI [TextField](https://mui.com/material-ui/api/text-field/), except `multiline`, `select`, `type`, `inputProps` and `InputProps`. For the last two, use [`slotProps`](https://viclafouch.github.io/mui-color-input/docs/css.md#slotprops).
 
-#### Example
-
 ```jsx
 <MuiColorInput size="small" variant="outlined" disabled />
 ```
@@ -398,21 +394,21 @@ Need to play around with **MuiColorInput** in a live environment before deciding
 `MuiColorInput` in a form of [React Hook Form](https://react-hook-form.com/):
 
 ```tsx
-import React from "react";
-import Button from "@mui/material/Button";
-import { MuiColorInput, matchIsValidColor } from "mui-color-input";
-import { Controller, useForm } from "react-hook-form";
+import React from 'react'
+import Button from '@mui/material/Button'
+import { MuiColorInput, matchIsValidColor } from 'mui-color-input'
+import { Controller, useForm } from 'react-hook-form'
 
 const App = () => {
   const { control, handleSubmit } = useForm({
     defaultValues: {
-      color: "#ffffff"
+      color: '#ffffff'
     }
-  });
+  })
 
   const onSubmit = (data) => {
-    alert(JSON.stringify(data));
-  };
+    alert(JSON.stringify(data))
+  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -425,12 +421,12 @@ const App = () => {
             {...field}
             inputRef={ref}
             format="hex"
-            helperText={fieldState.invalid ? "Color is invalid" : ""}
+            helperText={fieldState.invalid ? 'Color is invalid' : ''}
             error={fieldState.invalid}
           />
         )}
       />
-     <div>
+      <div>
         <Button type="submit" variant="contained" sx={{ mt: 2 }}>
           Submit
         </Button>
@@ -440,7 +436,7 @@ const App = () => {
 }
 ```
 
-[![Edit on CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/react-hook-form-with-mui-color-input-94iiv1?fontsize=14&hidenavigation=1&theme=dark)
+[![Open in CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/react-hook-form-with-mui-color-input-94iiv1?fontsize=14&hidenavigation=1&theme=dark)
 
 ---
 
@@ -454,8 +450,7 @@ import {
   MuiColorInput,
   type MuiColorInputValue,
   type MuiColorInputColors,
-  type MuiColorInputFormat,
-  type MuiColorInputProps
+  type MuiColorInputFormat
 } from 'mui-color-input'
 
 const MyComponent = () => {

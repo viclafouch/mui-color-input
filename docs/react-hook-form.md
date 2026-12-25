@@ -7,21 +7,21 @@
 `MuiColorInput` in a form of [React Hook Form](https://react-hook-form.com/):
 
 ```tsx
-import React from "react";
-import Button from "@mui/material/Button";
-import { MuiColorInput, matchIsValidColor } from "mui-color-input";
-import { Controller, useForm } from "react-hook-form";
+import React from 'react'
+import Button from '@mui/material/Button'
+import { MuiColorInput, matchIsValidColor } from 'mui-color-input'
+import { Controller, useForm } from 'react-hook-form'
 
 const App = () => {
   const { control, handleSubmit } = useForm({
     defaultValues: {
-      color: "#ffffff"
+      color: '#ffffff'
     }
-  });
+  })
 
   const onSubmit = (data) => {
-    alert(JSON.stringify(data));
-  };
+    alert(JSON.stringify(data))
+  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -34,12 +34,12 @@ const App = () => {
             {...field}
             inputRef={ref}
             format="hex"
-            helperText={fieldState.invalid ? "Color is invalid" : ""}
+            helperText={fieldState.invalid ? 'Color is invalid' : ''}
             error={fieldState.invalid}
           />
         )}
       />
-     <div>
+      <div>
         <Button type="submit" variant="contained" sx={{ mt: 2 }}>
           Submit
         </Button>
@@ -49,4 +49,4 @@ const App = () => {
 }
 ```
 
-[![Edit on CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/react-hook-form-with-mui-color-input-94iiv1?fontsize=14&hidenavigation=1&theme=dark)
+[![Open in CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/react-hook-form-with-mui-color-input-94iiv1?fontsize=14&hidenavigation=1&theme=dark)
