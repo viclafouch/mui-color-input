@@ -17,7 +17,7 @@ export const llms = (context: LoadContext): Plugin => {
   const llmsUrl = `${siteUrl}llms.txt`
   const plugin = docusaurusPluginLlms(context, {
     generateMarkdownFiles: true,
-    includeOrder: ['intro.md'],
+    includeOrder: ['getting-started.md'],
     rootContent: `All the pages in one file: [index.md](${siteUrl}index.md), also served as llms-full.txt. A live demo runs on ${siteUrl}`
   })
 
