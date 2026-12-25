@@ -1,0 +1,16 @@
+# MUI color input
+
+> A color input designed for the React library MUI
+
+All the pages in one file: [index.md](https://viclafouch.github.io/mui-color-input/index.md), also served as llms-full.txt. A live demo runs on https://viclafouch.github.io/mui-color-input/
+
+## Table of Contents
+
+- [Getting Started](https://viclafouch.github.io/mui-color-input/docs/getting-started.md): Install mui-color-input, render a first color input, and use it with Next.js and TanStack Start.
+- [API Reference](https://viclafouch.github.io/mui-color-input/docs/api-reference.md): Every prop of MuiColorInput, with its type, its default and an example.
+- [Color validation](https://viclafouch.github.io/mui-color-input/docs/color-validation.md): Validate a color with matchIsValidColor.
+- [Customization](https://viclafouch.github.io/mui-color-input/docs/css.md): Style MuiColorInput and replace its parts with slots, slotProps, classes and the MUI theme.
+- [TextField inheritance](https://viclafouch.github.io/mui-color-input/docs/inheritance.md): The props of the MUI TextField that MuiColorInput accepts, and those it refuses.
+- [Playground](https://viclafouch.github.io/mui-color-input/docs/playground.md): Try MuiColorInput live in a CodeSandbox.
+- [React Hook Form](https://viclafouch.github.io/mui-color-input/docs/react-hook-form.md): Use MuiColorInput in a form of React Hook Form, with validation.
+- [TypeScript](https://viclafouch.github.io/mui-color-input/docs/typescript.md): Use MuiColorInput with its types, in a complete example.
