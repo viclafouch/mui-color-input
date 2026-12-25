@@ -1,4 +1,5 @@
 ---
+description: Every prop of MuiColorInput, with its type, its default and an example.
 sidebar_position: 3
 ---
 
@@ -171,4 +172,4 @@ Whether to disable the color picker popover. When set to `true`, clicking the co
 
 ## `slots`, `slotProps`, `classes`
 
-See [Customization](/docs/css/).
+See [Customization](./css.md).

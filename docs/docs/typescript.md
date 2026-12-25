@@ -1,4 +1,5 @@
 ---
+description: Use MuiColorInput with its types, in a complete example.
 sidebar_position: 6
 ---
 

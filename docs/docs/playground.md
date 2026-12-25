@@ -1,4 +1,5 @@
 ---
+description: Try MuiColorInput live in a CodeSandbox.
 sidebar_position: 8
 ---
 

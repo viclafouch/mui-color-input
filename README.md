@@ -22,4 +22,4 @@ const MyComponent = () => {
 }
 ```
 
-[Documentation](https://viclafouch.github.io/mui-color-input/) · [Releases](https://github.com/viclafouch/mui-color-input/releases) · [MIT License](https://github.com/viclafouch/mui-color-input/blob/main/LICENSE)
+[Documentation](https://viclafouch.github.io/mui-color-input/) · [llms.txt](https://viclafouch.github.io/mui-color-input/llms.txt) · [Releases](https://github.com/viclafouch/mui-color-input/releases) · [MIT License](https://github.com/viclafouch/mui-color-input/blob/main/LICENSE)
