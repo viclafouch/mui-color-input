@@ -20,7 +20,7 @@ HSL and HSV both require either 0%-100% or 0-1 for the `S`/`L`/`V` properties. T
 
 RGB input requires either 0-255 or 0%-100%.
 
-Source : https://github.com/scttcper/tinycolor#accepted-string-input
+Source: https://github.com/scttcper/tinycolor#accepted-string-input
 
 Here are some examples of string input:
 
@@ -64,16 +64,14 @@ Here are some examples of string input:
 
 ## `onChange`
 
-- Default: `undefined`
 - Type: `(color: string, colors: MuiColorInputColors) => void`
+- Default: `undefined`
 
 Gets called once the user updates the color value.
 
 The callback gives you **2 parameters**:
   1. The new color [value](#value) stringified
   2. An object of the color value in different formats stringified (`hex`, `hex8`, `hsl`, `hsv`, `rgb`)
-
-Example:
 
 ```tsx
 const handleChange = (color, colors) => {
@@ -107,8 +105,8 @@ The form receives the color in the [`format`](#format) of the component.
 
 ## `format`
 
-- Default: `"rgb"`
 - Type: `MuiColorInputFormat`
+- Default: `"rgb"`
 
 The format to use for the color [value](#value). The first parameter of `onChange` respects this format.
 
@@ -124,8 +122,8 @@ The format to use for the color [value](#value). The first parameter of `onChang
 
 ## `fallbackValue`
 
-- Default: `undefined`
 - Type: `MuiColorInputValue`
+- Default: `undefined`
 
 A fallback color [value](#value) that replaces an invalid color when the input loses the focus. Without it, the invalid text stays.
 
@@ -139,10 +137,10 @@ A fallback color [value](#value) that replaces an invalid color when the input l
 
 ## `hideAlpha`
 
-- Default: `false`
 - Type: `boolean`
+- Default: `false`
 
-Whether to hide the slider of the color's alpha channel.
+Hides the slider of the alpha channel.
 
 ```tsx
 <MuiColorInput hideAlpha />
@@ -150,8 +148,8 @@ Whether to hide the slider of the color's alpha channel.
 
 ## `adornmentPosition`
 
-- Default: `"start"`
 - Type: `"start" | "end"`
+- Default: `"start"`
 
 The position of the color button adornment relative to the text input.
 
@@ -161,10 +159,10 @@ The position of the color button adornment relative to the text input.
 
 ## `disablePopover`
 
-- Default: `false`
 - Type: `boolean`
+- Default: `false`
 
-Whether to disable the color picker popover. When set to `true`, clicking the color button will not open the popover.
+Removes the picker. The color is an image, not a button.
 
 ```tsx
 <MuiColorInput disablePopover />

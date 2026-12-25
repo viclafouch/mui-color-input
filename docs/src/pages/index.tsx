@@ -1,49 +1,50 @@
 import React from 'react'
 import { clsx } from 'clsx'
-import { type MuiColorInputValue, MuiColorInput } from 'mui-color-input'
+import { MuiColorInput } from 'mui-color-input'
 import Link from '@docusaurus/Link'
 import useBaseUrl from '@docusaurus/useBaseUrl'
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
+import { createTheme, ThemeProvider } from '@mui/material/styles'
 import Layout from '@theme/Layout'
 import '@site/src/css/index.css'
 import styles from './index.module.css'
 
+const theme = createTheme({
+  cssVariables: { colorSchemeSelector: '[data-theme="%s"]' },
+  colorSchemes: { light: true, dark: true }
+})
+
+const colorSchemeOwnedByDocusaurus = {
+  colorSchemeNode: null,
+  storageManager: null
+}
+
+const Demo = () => {
+  const [color, setColor] = React.useState('rgba(234, 18, 18, 0.87)')
+
+  return (
+    <MuiColorInput fullWidth label="Color" value={color} onChange={setColor} />
+  )
+}
+
 const HomepageHeader = () => {
   const { siteConfig } = useDocusaurusContext()
   const logoUrl = useBaseUrl('/img/logo.jpg')
-  const [color, setColor] = React.useState<MuiColorInputValue>(
-    'rgba(234, 18, 18, 0.87)'
-  )
-
-  const handleChangeColor = (newColor: MuiColorInputValue) => {
-    setColor(newColor)
-  }
 
   return (
     <main className={clsx('hero hero--primary', styles.heroBanner)}>
       <div className="container">
-        <img src={logoUrl} width={100} alt="MUI color input" />
+        <img src={logoUrl} alt="" height={100} />
         <h1 className="hero__title">{siteConfig.title}</h1>
-        <p className={clsx('hero__subtitle', styles.subtitle)}>
+        <p className="hero__subtitle">
           A color input designed for the React library{' '}
-          <Link target="_blank" href="https://mui.com">
-            MUI
-          </Link>{' '}
-          built with{' '}
-          <Link
-            target="_blank"
-            href="https://www.npmjs.com/package/@ctrl/tinycolor"
-          >
-            TinyColor
-          </Link>
-          .
+          <Link href="https://mui.com">MUI</Link>.
         </p>
-        <MuiColorInput
-          format="rgb"
-          value={color}
-          onChange={handleChangeColor}
-          slotProps={{ htmlInput: { 'aria-label': 'Color' } }}
-        />
+        <div className={styles.demo}>
+          <ThemeProvider theme={theme} {...colorSchemeOwnedByDocusaurus}>
+            <Demo />
+          </ThemeProvider>
+        </div>
         <div className={styles.buttons}>
           <Link
             className="button button--secondary button--lg"

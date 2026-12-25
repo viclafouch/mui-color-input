@@ -13,8 +13,7 @@ import {
   MuiColorInput,
   type MuiColorInputValue,
   type MuiColorInputColors,
-  type MuiColorInputFormat,
-  type MuiColorInputProps
+  type MuiColorInputFormat
 } from 'mui-color-input'
 
 const MyComponent = () => {
