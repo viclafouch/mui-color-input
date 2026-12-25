@@ -308,7 +308,11 @@ describe('components/MuiColorInput integration', () => {
       MuiButton: {},
       MuiColorInput: {
         defaultProps: { format: 'hsl' },
-        variants: [{ props: { format: 'hsl' }, style: { opacity: 0.5 } }]
+        styleOverrides: {
+          root: {
+            variants: [{ props: { format: 'hsl' }, style: { opacity: 0.5 } }]
+          }
+        }
       }
     }
     const theme = createTheme({ components })

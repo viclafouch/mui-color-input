@@ -92,10 +92,12 @@ const theme = createTheme({
     MuiColorInput: {
       defaultProps: { format: 'hex' },
       styleOverrides: {
-        root: { maxWidth: 400 },
+        root: {
+          maxWidth: 400,
+          variants: [{ props: { disablePopover: true }, style: { maxWidth: 200 } }]
+        },
         colorButton: { borderRadius: '50%' }
-      },
-      variants: [{ props: { disablePopover: true }, style: { maxWidth: 200 } }]
+      }
     }
   }
 })
@@ -104,7 +106,7 @@ const theme = createTheme({
 In TypeScript, declare the component once in your app, as [MUI does for a custom component](https://mui.com/material-ui/customization/creating-themed-components/#typescript):
 
 ```ts
-import type { ComponentsOverrides, ComponentsVariants, Theme } from '@mui/material/styles'
+import type { ComponentsOverrides, Theme } from '@mui/material/styles'
 import type { MuiColorInputProps } from 'mui-color-input'
 
 declare module '@mui/material/styles' {
@@ -120,7 +122,6 @@ declare module '@mui/material/styles' {
     MuiColorInput?: {
       defaultProps?: ComponentsPropsList['MuiColorInput']
       styleOverrides?: ComponentsOverrides<Omit<Theme, 'components'>>['MuiColorInput']
-      variants?: ComponentsVariants['MuiColorInput']
     }
   }
 }
