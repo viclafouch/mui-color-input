@@ -113,9 +113,6 @@ export const MuiColorInput = (inProps: MuiColorInputProps) => {
 
   const handleClose = () => {
     setAnchorEl(null)
-    queueMicrotask(() => {
-      inputRef.current?.focus()
-    })
   }
 
   const buttonAriaProps = disablePopover
