@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkmui_color_input_docs=globalThis.webpackChunkmui_color_input_docs||[]).push([["622"],{4446(o){o.exports=JSON.parse('{"metadata":{"permalink":"/mui-color-input/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":0,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);
