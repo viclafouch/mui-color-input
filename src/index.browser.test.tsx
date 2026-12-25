@@ -211,6 +211,22 @@ describe('components/MuiColorInput picker', () => {
     await expect.element(getInput()).toHaveValue('#ff000400')
   })
 
+  it('should keep the hue of a black color when its alpha changes', async () => {
+    await render(<ControlledColorInput value="#000000ff" format="hex8" />)
+    await openPicker()
+    const hue = page.getByRole('slider', { name: 'Hue' })
+    hue.element().focus()
+    await userEvent.keyboard('{End}')
+
+    await expect.element(hue).toHaveValue('359')
+
+    page.getByRole('slider', { name: 'Alpha' }).element().focus()
+    await userEvent.keyboard('{Home}')
+
+    await expect.element(getInput()).toHaveValue('#00000000')
+    await expect.element(hue).toHaveValue('359')
+  })
+
   it('should close with Escape, then give the focus back to the button', async () => {
     const inputRef = React.createRef<HTMLInputElement>()
     await render(
