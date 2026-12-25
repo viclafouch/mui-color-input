@@ -1,4 +1,5 @@
 ---
+description: Validate a color with matchIsValidColor.
 sidebar_position: 2
 ---
 

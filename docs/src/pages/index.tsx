@@ -20,7 +20,7 @@ const HomepageHeader = () => {
   }
 
   return (
-    <header className={clsx('hero hero--primary', styles.heroBanner)}>
+    <main className={clsx('hero hero--primary', styles.heroBanner)}>
       <div className="container">
         <img src={logoUrl} width={100} alt="MUI color input" />
         <h1 className="hero__title">{siteConfig.title}</h1>
@@ -42,6 +42,7 @@ const HomepageHeader = () => {
           format="rgb"
           value={color}
           onChange={handleChangeColor}
+          slotProps={{ htmlInput: { 'aria-label': 'Color' } }}
         />
         <div className={styles.buttons}>
           <Link
@@ -52,7 +53,7 @@ const HomepageHeader = () => {
           </Link>
         </div>
       </div>
-    </header>
+    </main>
   )
 }
 
