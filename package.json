@@ -1,6 +1,6 @@
 {
   "name": "mui-color-input",
-  "version": "10.0.1",
+  "version": "10.0.2",
   "description": "A color input designed for the React library MUI built with TinyColor",
   "keywords": [
     "color",
