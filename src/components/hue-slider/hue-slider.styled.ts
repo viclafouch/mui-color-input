@@ -1,28 +1,25 @@
-import Slider from '@mui/material/Slider'
+import type React from 'react'
+import Slider, { sliderClasses, type SliderProps } from '@mui/material/Slider'
 import { styled } from '@mui/material/styles'
 
-const Styled = {
-  Slider: styled(Slider)(() => {
-    return {
-      height: 8,
+export const HueSliderStyled: React.ComponentType<SliderProps> = styled(Slider)(
+  {
+    height: 8,
 
-      '& .MuiSlider-rail': {
-        opacity: 1,
-        background:
-          'linear-gradient(to right, rgb(255, 0, 0) 0%, rgb(255, 255, 0) 17%, rgb(0, 255, 0) 33%, rgb(0, 255, 255) 50%, rgb(0, 0, 255) 67%, rgb(255, 0, 255) 83%, rgb(255, 0, 0) 100%) /*! @noflip */'
-      },
+    [`& .${sliderClasses.rail}`]: {
+      opacity: 1,
+      background:
+        'linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%)'
+    },
 
-      '& .MuiSlider-track': {
-        color: 'transparent',
-        border: 0
-      },
+    [`& .${sliderClasses.track}`]: {
+      color: 'transparent',
+      border: 0
+    },
 
-      '& .MuiSlider-thumb': {
-        backgroundColor: '#ffffff',
-        border: '3px solid currentColor'
-      }
+    [`& .${sliderClasses.thumb}`]: {
+      backgroundColor: '#ffffff',
+      border: '3px solid currentColor'
     }
-  })
-}
-
-export { Styled }
+  }
+)

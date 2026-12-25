@@ -19,12 +19,8 @@
 
 ## Installation
 
-```
-// with npm
+```bash
 npm install mui-color-input
-
-// with yarn
-yarn add mui-color-input
 ```
 
 The component uses [@ctrl/tinycolor](https://www.npmjs.com/package/@ctrl/tinycolor) for color parsing and formatting.
@@ -48,27 +44,21 @@ const MyComponent = () => {
 
 ## Next.js integration
 
-Learn how to use MUI color input with Next.js
-
-Once you have installed `MUI Color Input` in your next.js project, it is important to transpile it as it is an ESM package first.
-
-```js
-// next.config.mjs
-/** @type {import('next').NextConfig} */
-const nextConfig = {
- transpilePackages: ['mui-color-input'],
- // your config
-}
-
-export default nextConfig
-```
+The components carry `'use client'`: import them from a Server Component or a Client Component, with nothing to configure.
 
 ## [Documentation](https://viclafouch.github.io/mui-color-input/)
 
 ## Migrate from v9 to v10
 
-The components, their props and the exported names do not change.
-
+- MUI 9 and React 19 are required. With MUI 7 or React 18, stay on v9.
+- The supported browsers are [those of MUI 9](https://mui.com/material-ui/getting-started/supported-platforms/): Chrome 117, Edge 121, Firefox 121 and Safari 17.
+- The components carry `'use client'`: `transpilePackages` is no longer needed in Next.js.
+- `slotProps` also takes functions, and your handlers run beside those of the component instead of replacing them.
+- The theme customizes the component through `components.MuiColorInput`: `defaultProps`, `styleOverrides` and `variants`.
+- The color button is named "Open the color picker", the popover is a dialog named "Color picker" and its area holds two sliders, "Saturation" and "Brightness". A test that finds them by their role may change.
+- With `disablePopover`, the color button is hidden from screen readers and from the Tab key.
+- Your `inputRef` no longer breaks the focus, which goes back to the input when the popover closes.
+- `oklch()` is now a valid color, and `rgb(255 0 0 / 50%)` keeps its alpha.
 - The published file is now `dist/index.js`. An import of `mui-color-input` stays the same. An import of `mui-color-input/dist/mui-color-input.es.js` must become `mui-color-input`.
 - `package.json` has no `main` field anymore, only `exports`. A tool that does not read `exports`, such as webpack 4, no longer finds the package.
 - `@ctrl/tinycolor` is no longer copied into the published file. Your package manager installs it, and your app shares one copy of it.

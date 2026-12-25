@@ -1,103 +1,61 @@
 import React from 'react'
 import { action } from 'storybook/actions'
-import type { ColorButtonProps } from '@components/color-button/color-button'
-import { Button, createTheme, Icon, ThemeProvider } from '@mui/material'
-import type { Decorator, Meta, StoryFn } from '@storybook/react-vite'
+import Button from '@mui/material/Button'
+import preview from '@storybook-config/preview'
 import {
+  type MuiColorButtonProps,
   MuiColorInput,
   type MuiColorInputProps,
   type MuiColorInputValue
 } from './index'
 
-const theme = createTheme()
+const meta = preview.meta({
+  title: 'MuiColorInput',
+  component: MuiColorInput
+})
 
-const withTheme: Decorator = (Story) => {
+type ControlledColorInputProps = Partial<MuiColorInputProps>
+
+const ControlledColorInput = (props: ControlledColorInputProps) => {
+  const [value, setValue] = React.useState<MuiColorInputValue>('#1976d2')
+
   return (
-    <ThemeProvider theme={theme}>
-      <Story />
-    </ThemeProvider>
+    <MuiColorInput
+      label="Color"
+      {...props}
+      value={value}
+      onChange={(newValue, colors) => {
+        action('onChange')(newValue, colors)
+        setValue(newValue)
+      }}
+    />
   )
 }
 
-const meta = {
-  title: 'MuiColorInput',
-  component: MuiColorInput,
-  decorators: [withTheme]
-} satisfies Meta<typeof MuiColorInput>
-
-export default meta
-
-type CustomAdornmentProps = ColorButtonProps
+type CustomAdornmentProps = MuiColorButtonProps
 
 const CustomAdornment = ({ onClick, bgColor }: CustomAdornmentProps) => {
   return (
     <Button sx={{ backgroundColor: bgColor }} onClick={onClick}>
-      <Icon />
+      Pick
     </Button>
   )
 }
 
-export const PrimaryLeft: StoryFn<typeof MuiColorInput> = () => {
-  const [value, setValue] = React.useState<MuiColorInputValue>('')
-
-  const handleChange = (
-    ...argsChange: Parameters<NonNullable<MuiColorInputProps['onChange']>>
-  ) => {
-    action('onChange')(argsChange)
-    setValue(argsChange[0])
+export const Primary = meta.story({
+  render: () => {
+    return <ControlledColorInput />
   }
+})
 
-  return (
-    <MuiColorInput
-      color="warning"
-      value={value}
-      format="rgb"
-      onChange={handleChange}
-      adornmentPosition="start"
-    />
-  )
-}
-
-export const PrimaryRight: StoryFn<typeof MuiColorInput> = () => {
-  const [value, setValue] = React.useState<MuiColorInputValue>('black')
-
-  const handleChange = (
-    ...argsChange: Parameters<NonNullable<MuiColorInputProps['onChange']>>
-  ) => {
-    action('onChange')(argsChange)
-    setValue(argsChange[0])
+export const EndAdornment = meta.story({
+  render: () => {
+    return <ControlledColorInput format="hex" adornmentPosition="end" />
   }
+})
 
-  return (
-    <MuiColorInput
-      color="warning"
-      value={value}
-      format="hex"
-      fullWidth
-      onChange={handleChange}
-      adornmentPosition="end"
-    />
-  )
-}
-
-export const CustomButton: StoryFn<typeof MuiColorInput> = () => {
-  const [value, setValue] = React.useState<MuiColorInputValue>('black')
-
-  const handleChange = (
-    ...argsChange: Parameters<NonNullable<MuiColorInputProps['onChange']>>
-  ) => {
-    action('onChange')(argsChange)
-    setValue(argsChange[0])
+export const CustomButton = meta.story({
+  render: () => {
+    return <ControlledColorInput format="hex" Adornment={CustomAdornment} />
   }
-
-  return (
-    <MuiColorInput
-      color="warning"
-      value={value}
-      format="hex"
-      onChange={handleChange}
-      adornmentPosition="end"
-      Adornment={CustomAdornment}
-    />
-  )
-}
+})

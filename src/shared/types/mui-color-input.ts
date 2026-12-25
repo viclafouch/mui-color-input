@@ -25,9 +25,8 @@ type TextFieldProps = Omit<
   | 'type'
   | 'multiline'
   | 'defaultValue'
-  | 'InputProps'
   | 'inputProps'
-  | 'InputLabelProps'
+  | 'InputProps'
 >
 
 export type MuiColorInputColors = {

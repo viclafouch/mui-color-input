@@ -30,9 +30,10 @@ const App = () => {
         name="color"
         control={control}
         rules={{ validate: matchIsValidColor }}
-        render={({ field, fieldState }) => (
+        render={({ field: { ref, ...field }, fieldState }) => (
           <MuiColorInput
             {...field}
+            inputRef={ref}
             format="hex"
             helperText={fieldState.invalid ? "Color is invalid" : ""}
             error={fieldState.invalid}

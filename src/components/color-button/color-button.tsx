@@ -1,7 +1,9 @@
+'use client'
+
 import React from 'react'
 import type { ButtonProps } from '@mui/material/Button'
 import { BG_IMAGE_FALLBACK } from '@shared/constants/styles'
-import { Styled } from './color-button.styled'
+import { ColorButtonStyled } from './color-button.styled'
 
 export type ColorButtonProps = Omit<ButtonProps, 'children'> & {
   bgColor: string
@@ -19,7 +21,7 @@ export const ColorButton = ({
   ...restButtonProps
 }: ColorButtonProps) => {
   return (
-    <Styled.Button
+    <ColorButtonStyled
       disableTouchRipple
       style={{
         backgroundColor: isBgColorValid ? bgColor : undefined,
@@ -28,7 +30,6 @@ export const ColorButton = ({
       }}
       className={`MuiColorInput-Button ${className || ''}`}
       variant="text"
-      disableElevation={false}
       {...restButtonProps}
     />
   )

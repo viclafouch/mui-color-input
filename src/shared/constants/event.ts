@@ -8,26 +8,26 @@ export const KEYBOARD_KEY = {
 type ArrowColorSpace = Record<
   (typeof KEYBOARD_KEY)[keyof typeof KEYBOARD_KEY],
   {
-    type: 'hsvS' | 'hsvV'
+    type: 's' | 'v'
     value: 1 | -1
   }
 >
 
 export const ARROW_COLOR_SPACE: ArrowColorSpace = {
   ArrowUp: {
-    type: 'hsvV',
+    type: 'v',
     value: 1
   },
   ArrowDown: {
-    type: 'hsvV',
+    type: 'v',
     value: -1
   },
   ArrowLeft: {
-    type: 'hsvS',
+    type: 's',
     value: -1
   },
   ArrowRight: {
-    type: 'hsvS',
+    type: 's',
     value: 1
   }
 }

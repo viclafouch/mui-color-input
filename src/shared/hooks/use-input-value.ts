@@ -1,8 +1,6 @@
 import React from 'react'
-import {
-  buildValueFromTinyColor,
-  getSafeTinyColor
-} from '@shared/helpers/format'
+import { TinyColor } from '@ctrl/tinycolor'
+import { buildValueFromTinyColor } from '@shared/helpers/format'
 import type {
   MuiColorInputFormat,
   MuiColorInputValue
@@ -12,8 +10,8 @@ const matchIsSameColor = (
   firstValue: MuiColorInputValue,
   secondValue: MuiColorInputValue
 ) => {
-  const firstTinyColor = getSafeTinyColor(firstValue)
-  const secondTinyColor = getSafeTinyColor(secondValue)
+  const firstTinyColor = new TinyColor(firstValue)
+  const secondTinyColor = new TinyColor(secondValue)
 
   return (
     firstTinyColor.isValid &&
@@ -33,7 +31,7 @@ export function useInputValue(
 
   if (format !== previousFormat) {
     setPreviousFormat(format)
-    const tinyColor = getSafeTinyColor(inputValue)
+    const tinyColor = new TinyColor(inputValue)
 
     if (tinyColor.isValid) {
       const reformatted = buildValueFromTinyColor(tinyColor, format)
@@ -43,7 +41,7 @@ export function useInputValue(
   }
 
   if (value !== previousValue && !matchIsSameColor(value, previousValue)) {
-    const newValue = getSafeTinyColor(value).originalInput
+    const newValue = new TinyColor(value).originalInput
 
     if (!Object.is(newValue, previousValue)) {
       setInputValue(newValue)

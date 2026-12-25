@@ -7,31 +7,20 @@ slug: /getting-started
 
 ## Install
 ```bash
-npm install mui-color-input --save
-```
-or you can use **yarn**
-```bash
-yarn add mui-color-input
+npm install mui-color-input
 ```
 
-We have completed installing the package.
+This package requires the following peer dependencies:
+
+- `@mui/material` >= 9.0.0
+- `@emotion/react` >= 11.5.0
+- `@emotion/styled` >= 11.3.0
+- `react` >= 19.0.0
+- `react-dom` >= 19.0.0
 
 ## Next.js integration
 
-Learn how to use MUI color input with Next.js
-
-Once you have installed `MUI Color Input` in your next.js project, it is important to transpile it as it is an ESM package first.
-
-```js
-// next.config.mjs
-/** @type {import('next').NextConfig} */
-const nextConfig = {
- transpilePackages: ['mui-color-input'],
- // your config
-}
-
-export default nextConfig
-```
+The components carry `'use client'`: import them from a Server Component or a Client Component, with nothing to configure.
 
 ## Simple usage
 

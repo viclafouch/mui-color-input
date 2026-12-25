@@ -1,12 +1,7 @@
-import {
-  type ColorInput,
-  TinyColor,
-  type TinyColorOptions
-} from '@ctrl/tinycolor'
-import { matchIsString } from '@shared/helpers/string'
+import { type ColorInput, TinyColor } from '@ctrl/tinycolor'
 import type {
-  MuiColorInputFormat,
-  MuiColorInputValue
+  MuiColorInputColors,
+  MuiColorInputFormat
 } from '@shared/types/mui-color-input'
 
 export function buildValueFromTinyColor(
@@ -19,19 +14,24 @@ export function buildValueFromTinyColor(
       tinyColor.originalInput.toString()
 }
 
-export function getSafeTinyColor(
-  color?: MuiColorInputValue,
-  options?: Partial<TinyColorOptions>
-): TinyColor {
-  return new TinyColor(color, options)
+export function buildColors(value: string): MuiColorInputColors {
+  const tinyColor = new TinyColor(value)
+
+  if (!tinyColor.isValid) {
+    return { hex: '', hsv: '', hsl: '', rgb: '', hex8: '' }
+  }
+
+  return {
+    hex: tinyColor.toHexString(),
+    hsv: tinyColor.toHsvString(),
+    hsl: tinyColor.toHslString(),
+    rgb: tinyColor.toRgbString(),
+    hex8: tinyColor.toHex8String()
+  }
 }
 
 export function stringifyInputValue(inputValue: ColorInput): string {
-  if (matchIsString(inputValue)) {
-    return inputValue
-  }
-
-  const tinyColor = new TinyColor(inputValue)
-
-  return tinyColor.toString()
+  return typeof inputValue === 'string'
+    ? inputValue
+    : new TinyColor(inputValue).toString()
 }

@@ -33,7 +33,7 @@ export const ColorPopoverBody = ({
     currentColor.toHsv()
   )
 
-  const handleChangeHue = (event: Event, hue: number | number[]) => {
+  const handleChangeHue = (_event: Event, hue: number | number[]) => {
     if (!matchIsNumber(hue)) {
       return
     }
@@ -42,27 +42,24 @@ export const ColorPopoverBody = ({
       (FULL_HUE_DEGREES * hue) / PERCENT,
       MAX_HUE_DEGREES
     )
-    setCurrentHsv((prevState) => {
-      return {
-        ...prevState,
-        h: newHue
-      }
+    setCurrentHsv((previousHsv) => {
+      return { ...previousHsv, h: newHue }
     })
     const tinyColor = new TinyColor({
       ...currentHsv,
       a: currentColor.toHsv().a,
       h: newHue
     })
-    onChange?.(buildValueFromTinyColor(tinyColor, format))
+    onChange(buildValueFromTinyColor(tinyColor, format))
   }
 
-  const handleChangeAlpha = (event: Event, alphaValue: number | number[]) => {
+  const handleChangeAlpha = (_event: Event, alphaValue: number | number[]) => {
     if (!matchIsNumber(alphaValue)) {
       return
     }
 
     const tinyColor = currentColor.clone().setAlpha(alphaValue)
-    onChange?.(buildValueFromTinyColor(tinyColor, format))
+    onChange(buildValueFromTinyColor(tinyColor, format))
   }
 
   const handleChangeSpace = ({ s, v }: Pick<Numberify<HSV>, 's' | 'v'>) => {
@@ -72,23 +69,15 @@ export const ColorPopoverBody = ({
       s,
       v
     })
-    setCurrentHsv((prevState) => {
-      return {
-        ...prevState,
-        s,
-        v
-      }
+    setCurrentHsv((previousHsv) => {
+      return { ...previousHsv, s, v }
     })
-    onChange?.(buildValueFromTinyColor(tinyColor, format))
+    onChange(buildValueFromTinyColor(tinyColor, format))
   }
 
   return (
     <Box className="MuiColorInput-PopoverBody">
-      <ColorSpace
-        currentHue={currentHsv.h}
-        hsv={currentHsv}
-        onChange={handleChangeSpace}
-      />
+      <ColorSpace hsv={currentHsv} onChange={handleChangeSpace} />
       <Box sx={{ mt: '10px', px: '3px' }}>
         <HueSlider
           min={0}
@@ -106,7 +95,7 @@ export const ColorPopoverBody = ({
             max={1}
             step={0.01}
             aria-label="alpha"
-            rgbColor={currentColor.toRgb()}
+            opaqueColor={currentColor.clone().setAlpha(1).toRgbString()}
             onChange={handleChangeAlpha}
             value={currentColor.getAlpha()}
           />

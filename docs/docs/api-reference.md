@@ -111,11 +111,11 @@ The format to use for the color [value](#value). The first parameter of `onChang
 
 ## `fallbackValue`
 
-- Default: `"black"`
+- Default: `undefined`
 - Type: `MuiColorInputValue`
 - Required: `false`
 
-A fallback color [value](#value) in case the user updates the input with an invalid color value.
+A fallback color [value](#value) that replaces an invalid color when the input loses the focus. Without it, the invalid text stays.
 
 ```tsx
 <MuiColorInput fallbackValue="#ffffff" />
@@ -131,7 +131,7 @@ A fallback color [value](#value) in case the user updates the input with an inva
 - Type: `boolean`
 - Required: `false`
 
-Whether to show input controls for a color’s alpha channel.
+Whether to hide the slider of the color's alpha channel.
 
 ```tsx
 <MuiColorInput isAlphaHidden />
@@ -167,11 +167,19 @@ Whether to disable the color picker popover. When set to `true`, clicking the co
 - Type: `(props: MuiColorButtonProps) => React.ReactNode`
 - Required: `false`
 
-A custom component to replace the default color button adornment.
+A custom component to replace the default color button adornment. To translate the name of the default one, wrap it:
 
 ```tsx
-const MyCustomButton = (props) => {
-  return <button style={{ backgroundColor: props.bgColor }} {...props} />
+const FrenchButton = (props) => {
+  return <MuiColorInputButton {...props} aria-label="Ouvrir le sélecteur de couleur" />
+}
+```
+
+Or replace it:
+
+```tsx
+const MyCustomButton = ({ bgColor, isBgColorValid, disablePopover, ...buttonProps }) => {
+  return <button type="button" {...buttonProps} style={{ backgroundColor: bgColor }} />
 }
 
 <MuiColorInput Adornment={MyCustomButton} />
@@ -186,6 +194,6 @@ const MyCustomButton = (props) => {
 Props passed to the MUI [Popover](https://mui.com/material-ui/api/popover/) component (except `anchorEl`, `open`, and `children` which are managed internally).
 
 ```tsx
-<MuiColorInput PopoverProps={{ anchorOrigin: { vertical: ‘bottom’, horizontal: ‘left’ } }} />
+<MuiColorInput PopoverProps={{ anchorOrigin: { vertical: 'bottom', horizontal: 'left' } }} />
 ```
 

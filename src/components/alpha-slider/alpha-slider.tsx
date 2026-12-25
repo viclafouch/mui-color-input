@@ -1,32 +1,26 @@
 import React from 'react'
-import type { RGB } from '@ctrl/tinycolor'
 import type { SliderProps } from '@mui/material/Slider'
-import { Styled } from './alpha-slider.styled'
+import { AlphaSliderStyled } from './alpha-slider.styled'
 
 type AlphaSliderStyle = React.CSSProperties &
-  Record<'--rgb-r' | '--rgb-g' | '--rgb-b', RGB['r']>
+  Record<'--MuiColorInput-opaqueColor', string>
 
 type AlphaSliderProps = SliderProps & {
-  rgbColor: RGB
+  opaqueColor: string
 }
 
 export const AlphaSlider = ({
-  rgbColor,
-  style,
-  className,
+  opaqueColor,
   ...restSliderProps
 }: AlphaSliderProps) => {
-  const sliderStyle: AlphaSliderStyle = {
-    '--rgb-r': rgbColor.r,
-    '--rgb-g': rgbColor.g,
-    '--rgb-b': rgbColor.b,
-    ...style
+  const style: AlphaSliderStyle = {
+    '--MuiColorInput-opaqueColor': opaqueColor
   }
 
   return (
-    <Styled.Slider
-      className={`MuiColorInput-AlphaSlider ${className || ''}`}
-      style={sliderStyle}
+    <AlphaSliderStyled
+      className="MuiColorInput-AlphaSlider"
+      style={style}
       {...restSliderProps}
     />
   )

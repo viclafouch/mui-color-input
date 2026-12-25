@@ -22,7 +22,7 @@ Then, you can use the different global class names (see below) to target an elem
 | `.MuiColorInput-AlphaSlider`                            | 	Styles applied to the Alpha [Slider](https://mui.com/material-ui/api/slider/)           |
 
 
-For example: target the `.MuiColorInput-HueSlider` global class name to customize the Hue Slider.
+The popover and what it holds are rendered at the end of the page, outside of the root element: style them with a global stylesheet, or with the [theme](#theme).
 
 ## Example with styled-component / emotion
 
@@ -31,12 +31,58 @@ import { styled } from 'styled-components' // or emotion
 import { MuiColorInput } from 'mui-color-input'
 
 const MuiColorInputStyled = styled(MuiColorInput)`
-  & .MuiColorInput-AlphaSlider {
-    margin-top: 10px;
+  & .MuiColorInput-Button {
+    border-radius: 50%;
   }
 `
 
 function MyComponent() {
   return <MuiColorInputStyled />
+}
+```
+
+## Theme
+
+The theme customizes every `MuiColorInput` of your app, as it does [any MUI component](https://mui.com/material-ui/customization/theme-components/).
+
+```jsx
+import { createTheme } from '@mui/material/styles'
+
+const theme = createTheme({
+  components: {
+    MuiColorInput: {
+      defaultProps: { format: 'hex' },
+      styleOverrides: {
+        root: { maxWidth: 300 },
+        button: { borderRadius: '50%' },
+        popover: { marginBlockStart: 8 }
+      }
+    }
+  }
+})
+```
+
+In TypeScript, declare the component once in your app, as [MUI does for a custom component](https://mui.com/material-ui/customization/creating-themed-components/#typescript):
+
+```ts
+import type { ComponentsOverrides, ComponentsVariants, Theme } from '@mui/material/styles'
+import type { MuiColorInputProps } from 'mui-color-input'
+
+declare module '@mui/material/styles' {
+  interface ComponentNameToClassKey {
+    MuiColorInput: 'root' | 'button' | 'popover'
+  }
+
+  interface ComponentsPropsList {
+    MuiColorInput: Partial<MuiColorInputProps>
+  }
+
+  interface Components {
+    MuiColorInput?: {
+      defaultProps?: ComponentsPropsList['MuiColorInput']
+      styleOverrides?: ComponentsOverrides<Theme>['MuiColorInput']
+      variants?: ComponentsVariants['MuiColorInput']
+    }
+  }
 }
 ```

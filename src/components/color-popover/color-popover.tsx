@@ -1,32 +1,38 @@
 import React from 'react'
-import Popover, { type PopoverProps } from '@mui/material/Popover'
-import { Styled } from './color-popover.styled'
+import type { PopoverProps } from '@mui/material/Popover'
+import { mergeSlotProps } from '@mui/material/utils'
+import { Container, PopoverStyled } from './color-popover.styled'
 
 type ColorPopoverProps = PopoverProps & {
-  children: React.ReactNode
-  position?: 'start' | 'end'
+  position: 'start' | 'end'
 }
 
 export const ColorPopover = ({
   children,
   className,
-  position = 'start',
+  id,
+  position,
+  slotProps,
   ...restPopoverProps
 }: ColorPopoverProps) => {
+  const horizontal = position === 'start' ? 'left' : 'right'
+
   return (
-    <Popover
+    <PopoverStyled
       className={`MuiColorInput-Popover ${className || ''}`}
-      anchorOrigin={{
-        vertical: 'bottom',
-        horizontal: position === 'start' ? 'left' : 'right'
-      }}
-      transformOrigin={{
-        vertical: 'top',
-        horizontal: position === 'start' ? 'left' : 'right'
+      anchorOrigin={{ vertical: 'bottom', horizontal }}
+      transformOrigin={{ vertical: 'top', horizontal }}
+      slotProps={{
+        ...slotProps,
+        paper: mergeSlotProps(slotProps?.paper, {
+          id,
+          role: 'dialog',
+          'aria-label': 'Color picker'
+        })
       }}
       {...restPopoverProps}
     >
-      <Styled.Container>{children}</Styled.Container>
-    </Popover>
+      <Container>{children}</Container>
+    </PopoverStyled>
   )
 }
