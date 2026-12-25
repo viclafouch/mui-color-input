@@ -211,7 +211,7 @@ describe('components/MuiColorInput picker', () => {
     await expect.element(getInput()).toHaveValue('#ff000400')
   })
 
-  it('should close with Escape, then give the focus back to the input', async () => {
+  it('should close with Escape, then give the focus back to the button', async () => {
     const inputRef = React.createRef<HTMLInputElement>()
     await render(
       <ControlledColorInput
@@ -227,9 +227,11 @@ describe('components/MuiColorInput picker', () => {
 
     await userEvent.keyboard('{Escape}')
 
-    await expect.element(getInput()).toHaveFocus()
-    expect(inputRef.current).toBe(getInput().element())
     await expect.element(page.getByRole('dialog')).not.toBeInTheDocument()
+    await expect
+      .element(page.getByRole('button', { name: 'Open the color picker' }))
+      .toHaveFocus()
+    expect(inputRef.current).toBe(getInput().element())
   })
 
   it('should render no button with disablePopover', async () => {
