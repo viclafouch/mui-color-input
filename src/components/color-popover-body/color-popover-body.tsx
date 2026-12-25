@@ -27,7 +27,7 @@ export const ColorPopoverBody = ({
 }: ColorPopoverBodyProps) => {
   const { classes, format, hideAlpha, slotProps } = ownerState
   const alpha = color.getAlpha()
-  const currentHex = color.toHex8String()
+  const currentHex = color.toHexString()
   const [previousHex, setPreviousHex] = React.useState(currentHex)
   const [hsv, setHsv] = React.useState<Numberify<HSV>>(() => {
     return color.toHsv()
@@ -51,7 +51,7 @@ export const ColorPopoverBody = ({
     })
     const newColor = new TinyColor({ ...hsv, ...change, a: alpha })
     const newValue = buildValueFromTinyColor(newColor, format)
-    setPreviousHex(new TinyColor(newValue).toHex8String())
+    setPreviousHex(new TinyColor(newValue).toHexString())
     onChange(newValue)
   }
 
