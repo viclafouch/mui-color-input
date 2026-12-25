@@ -1,7 +1,6 @@
 ---
 description: Install mui-color-input, render a first color input, and use it with Next.js and TanStack Start.
 sidebar_position: 1
-slug: /getting-started
 ---
 
 # Getting Started
