@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://viclafouch.github.io/mui-color-input/img/logo.jpg" width="70" alt="" />
+  <img src="https://viclafouch.github.io/mui-color-input/img/logo.jpg" height="80" alt="" />
   <h1>MUI color input</h1>
   <p>A color input for <a href="https://mui.com/">MUI</a></p>
   <img src="https://github.com/viclafouch/mui-color-input/blob/main/mui-color-input.gif" width="100%" alt="The color input in use" />
