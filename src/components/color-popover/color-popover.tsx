@@ -1,32 +1,64 @@
 import React from 'react'
-import Popover, { type PopoverProps } from '@mui/material/Popover'
-import { Styled } from './color-popover.styled'
+import type { PopoverProps } from '@mui/material/Popover'
+import { useTheme } from '@mui/material/styles'
+import { mergeSlotProps } from '@mui/material/utils'
+import { colorInputClasses } from '@shared/constants/classes'
+import { joinClassNames, resolveSlotProps } from '@shared/helpers/slots'
+import type { MuiColorInputOwnerState } from '@shared/types/mui-color-input'
+import { Container, PopoverStyled } from './color-popover.styled'
 
-type ColorPopoverProps = PopoverProps & {
+type ColorPopoverProps = {
+  id: string
+  ownerState: MuiColorInputOwnerState
+  anchorEl: Element | null
+  onClose: () => void
   children: React.ReactNode
-  position?: 'start' | 'end'
 }
 
 export const ColorPopover = ({
-  children,
-  className,
-  position = 'start',
-  ...restPopoverProps
+  id,
+  ownerState,
+  anchorEl,
+  onClose,
+  children
 }: ColorPopoverProps) => {
+  const { adornmentPosition, classes, slotProps, isOpen } = ownerState
+  const popoverProps: Partial<PopoverProps> | undefined = resolveSlotProps(
+    slotProps?.popover,
+    ownerState
+  )
+  const isRtl = useTheme().direction === 'rtl'
+  const isRight = (adornmentPosition === 'end') !== isRtl
+  const horizontal = isRight ? 'right' : 'left'
+
   return (
-    <Popover
-      className={`MuiColorInput-Popover ${className || ''}`}
-      anchorOrigin={{
-        vertical: 'bottom',
-        horizontal: position === 'start' ? 'left' : 'right'
+    <PopoverStyled
+      anchorOrigin={{ vertical: 'bottom', horizontal }}
+      transformOrigin={{ vertical: 'top', horizontal }}
+      {...popoverProps}
+      ownerState={ownerState}
+      open={isOpen}
+      keepMounted={false}
+      anchorEl={anchorEl}
+      onClose={(event, reason) => {
+        popoverProps?.onClose?.(event, reason)
+        onClose()
       }}
-      transformOrigin={{
-        vertical: 'top',
-        horizontal: position === 'start' ? 'left' : 'right'
+      className={joinClassNames(
+        colorInputClasses.popover,
+        classes?.popover,
+        popoverProps?.className
+      )}
+      slotProps={{
+        ...popoverProps?.slotProps,
+        paper: mergeSlotProps(popoverProps?.slotProps?.paper, {
+          id,
+          role: 'dialog',
+          'aria-label': 'Color picker'
+        })
       }}
-      {...restPopoverProps}
     >
-      <Styled.Container>{children}</Styled.Container>
-    </Popover>
+      <Container>{children}</Container>
+    </PopoverStyled>
   )
 }

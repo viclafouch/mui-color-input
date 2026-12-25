@@ -1,35 +1,26 @@
 import React from 'react'
-import type { ButtonProps } from '@mui/material/Button'
 import { BG_IMAGE_FALLBACK } from '@shared/constants/styles'
-import { Styled } from './color-button.styled'
+import type { MuiColorInputButtonProps } from '@shared/types/mui-color-input'
+import { ColorButtonStyled } from './color-button.styled'
 
-export type ColorButtonProps = Omit<ButtonProps, 'children'> & {
-  bgColor: string
-  isBgColorValid: boolean
-  disablePopover: boolean
-}
-
-export type ColorButtonElement = (props: ColorButtonProps) => React.ReactNode
+type ColorButtonProps = MuiColorInputButtonProps
 
 export const ColorButton = ({
   bgColor,
-  className,
-  disablePopover,
   isBgColorValid,
+  style,
   ...restButtonProps
 }: ColorButtonProps) => {
   return (
-    <Styled.Button
+    <ColorButtonStyled
       disableTouchRipple
+      variant="text"
+      {...restButtonProps}
       style={{
         backgroundColor: isBgColorValid ? bgColor : undefined,
         backgroundImage: isBgColorValid ? undefined : BG_IMAGE_FALLBACK,
-        cursor: disablePopover ? 'default' : undefined
+        ...style
       }}
-      className={`MuiColorInput-Button ${className || ''}`}
-      variant="text"
-      disableElevation={false}
-      {...restButtonProps}
     />
   )
 }

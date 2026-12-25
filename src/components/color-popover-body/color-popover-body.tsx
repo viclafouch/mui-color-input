@@ -1,117 +1,104 @@
 import React from 'react'
-import { AlphaSlider } from '@components/alpha-slider/alpha-slider'
-import { ColorSpace } from '@components/color-space/color-space'
-import { HueSlider } from '@components/hue-slider/hue-slider'
-import { type HSV, type Numberify, TinyColor } from '@ctrl/tinycolor'
-import Box from '@mui/material/Box'
 import {
-  FULL_HUE_DEGREES,
-  MAX_HUE_DEGREES,
-  PERCENT
-} from '@shared/constants/color'
+  AlphaSlider,
+  HueSlider
+} from '@components/color-slider/color-slider.styled'
+import { ColorSpace } from '@components/color-space/color-space'
+import { type HSV, type Numberify, TinyColor } from '@ctrl/tinycolor'
+import { colorInputClasses } from '@shared/constants/classes'
+import { MAX_HUE_DEGREES, PERCENT } from '@shared/constants/color'
 import { buildValueFromTinyColor } from '@shared/helpers/format'
-import { clampFromZero, matchIsNumber } from '@shared/helpers/number'
-import type {
-  MuiColorInputFormat,
-  MuiColorInputProps
-} from '@shared/types/mui-color-input'
+import { joinClassNames, resolveSlotProps } from '@shared/helpers/slots'
+import type { MuiColorInputOwnerState } from '@shared/types/mui-color-input'
+
+type AlphaSliderStyle = React.CSSProperties &
+  Record<'--MuiColorInput-opaqueColor', string>
 
 type ColorPopoverBodyProps = {
-  currentColor: TinyColor
-  format: MuiColorInputFormat
-  isAlphaHidden: MuiColorInputProps['isAlphaHidden']
+  ownerState: MuiColorInputOwnerState
+  color: TinyColor
   onChange: (value: string) => void
 }
 
 export const ColorPopoverBody = ({
-  currentColor,
-  format,
-  onChange,
-  isAlphaHidden
+  ownerState,
+  color,
+  onChange
 }: ColorPopoverBodyProps) => {
-  const [currentHsv, setCurrentHsv] = React.useState<Numberify<HSV>>(
-    currentColor.toHsv()
-  )
+  const { classes, format, hideAlpha, slotProps } = ownerState
+  const alpha = color.getAlpha()
+  const currentHex = color.toHex8String()
+  const [previousHex, setPreviousHex] = React.useState(currentHex)
+  const [hsv, setHsv] = React.useState<Numberify<HSV>>(() => {
+    return color.toHsv()
+  })
 
-  const handleChangeHue = (event: Event, hue: number | number[]) => {
-    if (!matchIsNumber(hue)) {
-      return
-    }
-
-    const newHue = clampFromZero(
-      (FULL_HUE_DEGREES * hue) / PERCENT,
-      MAX_HUE_DEGREES
-    )
-    setCurrentHsv((prevState) => {
-      return {
-        ...prevState,
-        h: newHue
-      }
-    })
-    const tinyColor = new TinyColor({
-      ...currentHsv,
-      a: currentColor.toHsv().a,
-      h: newHue
-    })
-    onChange?.(buildValueFromTinyColor(tinyColor, format))
+  if (currentHex !== previousHex) {
+    setPreviousHex(currentHex)
+    setHsv(color.toHsv())
   }
 
-  const handleChangeAlpha = (event: Event, alphaValue: number | number[]) => {
-    if (!matchIsNumber(alphaValue)) {
-      return
-    }
-
-    const tinyColor = currentColor.clone().setAlpha(alphaValue)
-    onChange?.(buildValueFromTinyColor(tinyColor, format))
+  const hueSliderProps = resolveSlotProps(slotProps?.hueSlider, ownerState)
+  const alphaSliderProps = resolveSlotProps(slotProps?.alphaSlider, ownerState)
+  const alphaSliderStyle: AlphaSliderStyle = {
+    '--MuiColorInput-opaqueColor': color.clone().setAlpha(1).toRgbString(),
+    ...alphaSliderProps?.style
   }
 
-  const handleChangeSpace = ({ s, v }: Pick<Numberify<HSV>, 's' | 'v'>) => {
-    const tinyColor = new TinyColor({
-      h: currentHsv.h,
-      a: currentColor.toHsv().a,
-      s,
-      v
+  const updateHsv = (change: Partial<Numberify<HSV>>) => {
+    setHsv((previousHsv) => {
+      return { ...previousHsv, ...change }
     })
-    setCurrentHsv((prevState) => {
-      return {
-        ...prevState,
-        s,
-        v
-      }
-    })
-    onChange?.(buildValueFromTinyColor(tinyColor, format))
+    const newColor = new TinyColor({ ...hsv, ...change, a: alpha })
+    const newValue = buildValueFromTinyColor(newColor, format)
+    setPreviousHex(new TinyColor(newValue).toHex8String())
+    onChange(newValue)
   }
 
   return (
-    <Box className="MuiColorInput-PopoverBody">
-      <ColorSpace
-        currentHue={currentHsv.h}
-        hsv={currentHsv}
-        onChange={handleChangeSpace}
+    <>
+      <ColorSpace ownerState={ownerState} hsv={hsv} onChange={updateHsv} />
+      <HueSlider
+        aria-label="Hue"
+        getAriaValueText={(hue) => {
+          return `${hue}°`
+        }}
+        {...hueSliderProps}
+        ownerState={ownerState}
+        className={joinClassNames(
+          colorInputClasses.hueSlider,
+          classes?.hueSlider,
+          hueSliderProps?.className
+        )}
+        max={MAX_HUE_DEGREES}
+        value={Math.round(hsv.h)}
+        onChange={(_event, hue) => {
+          updateHsv({ h: Number(hue) })
+        }}
       />
-      <Box sx={{ mt: '10px', px: '3px' }}>
-        <HueSlider
-          min={0}
-          max={100}
-          step={1}
-          onChange={handleChangeHue}
-          aria-label="hue"
-          value={(currentHsv.h * PERCENT) / FULL_HUE_DEGREES}
+      {!hideAlpha ? (
+        <AlphaSlider
+          aria-label="Alpha"
+          getAriaValueText={(value) => {
+            return `${Math.round(value * PERCENT)}%`
+          }}
+          step={0.01}
+          {...alphaSliderProps}
+          ownerState={ownerState}
+          style={alphaSliderStyle}
+          className={joinClassNames(
+            colorInputClasses.alphaSlider,
+            classes?.alphaSlider,
+            alphaSliderProps?.className
+          )}
+          max={1}
+          value={alpha}
+          onChange={(_event, newAlpha) => {
+            const newColor = color.clone().setAlpha(Number(newAlpha))
+            onChange(buildValueFromTinyColor(newColor, format))
+          }}
         />
-      </Box>
-      {!isAlphaHidden ? (
-        <Box sx={{ mt: '10px', px: '3px' }}>
-          <AlphaSlider
-            min={0}
-            max={1}
-            step={0.01}
-            aria-label="alpha"
-            rgbColor={currentColor.toRgb()}
-            onChange={handleChangeAlpha}
-            value={currentColor.getAlpha()}
-          />
-        </Box>
       ) : null}
-    </Box>
+    </>
   )
 }

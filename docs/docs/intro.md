@@ -6,36 +6,14 @@ slug: /getting-started
 # Getting Started
 
 ## Install
+
 ```bash
-npm install mui-color-input --save
-```
-or you can use **yarn**
-```bash
-yarn add mui-color-input
+npm install mui-color-input
 ```
 
-We have completed installing the package.
-
-## Next.js integration
-
-Learn how to use MUI color input with Next.js
-
-Once you have installed `MUI Color Input` in your next.js project, it is important to transpile it as it is an ESM package first.
-
-```js
-// next.config.mjs
-/** @type {import('next').NextConfig} */
-const nextConfig = {
- transpilePackages: ['mui-color-input'],
- // your config
-}
-
-export default nextConfig
-```
+It needs [MUI](https://mui.com/material-ui/getting-started/installation/) 9, with the styling engine that MUI installs, and React 19. It supports [the browsers of MUI](https://mui.com/material-ui/getting-started/supported-platforms/).
 
 ## Simple usage
-
-Here is a simple usage for using the component:
 
 ```jsx
 import React from 'react'
@@ -44,16 +22,26 @@ import { MuiColorInput } from 'mui-color-input'
 const MyComponent = () => {
   const [color, setColor] = React.useState('#ffffff')
 
-  const handleChange = (color) => {
-    setColor(color)
+  const handleChange = (newColor) => {
+    setColor(newColor)
   }
 
   return (
-    <MuiColorInput value={color} onChange={handleChange} />
+    <MuiColorInput format="hex" value={color} onChange={handleChange} />
   )
 }
 ```
 
-## Congratulations !
+## Next.js and TanStack Start
 
-That's all, now let's deep dive into the [props](/docs/api-reference/).
+The components render on the server and carry `'use client'`: import them from a Server Component or a Client Component, with nothing to transpile.
+
+In the App Router, MUI needs [its cache provider](https://mui.com/material-ui/integrations/nextjs/) in the root layout. Without it, React reports a hydration error, for any MUI component.
+
+With `defaultValue` and `name`, a component keeps its own value and sends it with its form. A Server Component can use it without any state:
+
+```jsx
+<form action={save}>
+  <MuiColorInput name="color" />
+</form>
+```

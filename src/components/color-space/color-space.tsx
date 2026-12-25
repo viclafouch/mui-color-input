@@ -1,122 +1,135 @@
 import React from 'react'
 import type { HSV, Numberify } from '@ctrl/tinycolor'
+import { useForkRef } from '@mui/material/utils'
+import { colorInputClasses } from '@shared/constants/classes'
 import { PERCENT } from '@shared/constants/color'
 import { ARROW_COLOR_SPACE } from '@shared/constants/event'
 import { matchIsArrowKey } from '@shared/helpers/event'
-import { clampFromZero, roundToInteger } from '@shared/helpers/number'
-import { getNewThumbPosition } from '@shared/helpers/space'
-import { useEvent } from '@shared/hooks/use-event'
-import { Styled } from './color-space.styled'
+import { clampToUnit } from '@shared/helpers/number'
+import { joinClassNames, resolveSlotProps } from '@shared/helpers/slots'
+import type { MuiColorInputOwnerState } from '@shared/types/mui-color-input'
+import { AxisInput, Space, Thumb } from './color-space.styled'
 
 const KEYBOARD_STEP = 0.01
 const SHIFT_KEY_STEPS_COUNT = 10
 
+type SaturationAndValue = Pick<Numberify<HSV>, 's' | 'v'>
+
 type ColorSpaceProps = {
+  ownerState: MuiColorInputOwnerState
   hsv: Numberify<HSV>
-  currentHue: number
-  onChange: (args: Pick<Numberify<HSV>, 's' | 'v'>) => void
+  onChange: (saturationAndValue: SaturationAndValue) => void
 }
 
-export const ColorSpace = ({ hsv, onChange, currentHue }: ColorSpaceProps) => {
-  const isPointerDown = React.useRef<boolean>(false)
-  const spaceRef = React.useRef<HTMLDivElement>(null)
-  const [isActive, setIsActive] = React.useState<boolean>(false)
-
-  const moveThumb = useEvent((clientX: number, clientY: number) => {
-    if (!spaceRef.current) {
-      return
-    }
-
-    const { x, y } = getNewThumbPosition(spaceRef.current, clientX, clientY)
-    onChange({
-      s: x,
-      v: y
-    })
-
-    if (spaceRef.current && document.activeElement !== spaceRef.current) {
-      spaceRef.current.focus()
-    }
-  })
-
-  const handlePointerUp = React.useCallback(() => {
-    if (isPointerDown.current) {
-      isPointerDown.current = false
-      setIsActive(false)
-    }
-  }, [])
-
-  const handlePointerMove = React.useCallback(
-    (event: PointerEvent) => {
-      if (isPointerDown.current) {
-        moveThumb(event.clientX, event.clientY)
-      }
-    },
-    [moveThumb]
+export const ColorSpace = ({ ownerState, hsv, onChange }: ColorSpaceProps) => {
+  const { classes, slotProps } = ownerState
+  const saturationInputProps = resolveSlotProps(
+    slotProps?.saturationInput,
+    ownerState
   )
+  const brightnessInputProps = resolveSlotProps(
+    slotProps?.brightnessInput,
+    ownerState
+  )
+  const saturationInputRef = React.useRef<HTMLInputElement>(null)
+  const handleSaturationInputRef = useForkRef(
+    saturationInputRef,
+    saturationInputProps?.ref
+  )
+  const [isActive, setIsActive] = React.useState(false)
 
-  React.useEffect(() => {
-    document.addEventListener('pointermove', handlePointerMove, false)
-    document.addEventListener('pointerup', handlePointerUp, false)
+  const moveThumb = (event: React.PointerEvent<HTMLDivElement>) => {
+    const { left, top, width, height } =
+      event.currentTarget.getBoundingClientRect()
 
-    return () => {
-      document.removeEventListener('pointermove', handlePointerMove, false)
-      document.removeEventListener('pointerup', handlePointerUp, false)
-    }
-  }, [handlePointerUp, handlePointerMove])
+    onChange({
+      s: clampToUnit((event.clientX - left) / width),
+      v: clampToUnit(1 - (event.clientY - top) / height)
+    })
+  }
 
-  const handlePointerDown = (
-    event: React.MouseEvent<HTMLDivElement, PointerEvent>
-  ) => {
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     event.preventDefault()
-    isPointerDown.current = true
-    moveThumb(event.clientX, event.clientY)
+    event.currentTarget.setPointerCapture(event.pointerId)
+    saturationInputRef.current?.focus()
+    moveThumb(event)
     setIsActive(true)
   }
 
-  const handleKeyDown = (event: React.KeyboardEvent) => {
-    if (matchIsArrowKey(event.key)) {
-      event.preventDefault()
-      const { type, value } = ARROW_COLOR_SPACE[event.key]
-      const step = event.shiftKey ? SHIFT_KEY_STEPS_COUNT : 1
-      const previousHsvTypeValue = type === 'hsvS' ? hsv.s : hsv.v
-      const newHsvTypeValue = clampFromZero(
-        previousHsvTypeValue + value * step * KEYBOARD_STEP,
-        1
-      )
-      setIsActive(true)
-      onChange({
-        s: type === 'hsvS' ? newHsvTypeValue : hsv.s,
-        v: type === 'hsvV' ? newHsvTypeValue : hsv.v
-      })
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      moveThumb(event)
     }
+  }
+
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (!matchIsArrowKey(event.key)) {
+      return
+    }
+
+    event.preventDefault()
+    const { type, value } = ARROW_COLOR_SPACE[event.key]
+    const step = event.shiftKey ? SHIFT_KEY_STEPS_COUNT : 1
+    onChange({
+      s: hsv.s,
+      v: hsv.v,
+      [type]: clampToUnit(hsv[type] + value * step * KEYBOARD_STEP)
+    })
   }
 
   const saturationInPercent = hsv.s * PERCENT
   const valueInPercent = hsv.v * PERCENT
 
   return (
-    <Styled.Space
+    <Space
+      className={joinClassNames(
+        colorInputClasses.colorSpace,
+        classes?.colorSpace
+      )}
+      style={{ backgroundColor: `hsl(${hsv.h} 100% 50%)` }}
       onPointerDown={handlePointerDown}
-      ref={spaceRef}
-      className="MuiColorInput-ColorSpace"
-      style={{
-        backgroundColor: `hsl(${currentHue} 100% 50%)`,
-        touchAction: 'none'
+      onPointerMove={handlePointerMove}
+      onLostPointerCapture={() => {
+        setIsActive(false)
       }}
-      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role, jsx-a11y/role-has-required-aria-props -- the published DOM is a div that moves on two axes
-      role="slider"
-      aria-valuetext={`Saturation ${roundToInteger(saturationInPercent)}%, Brightness ${roundToInteger(valueInPercent)}%`}
       onKeyDown={handleKeyDown}
-      tabIndex={0}
     >
-      <Styled.Thumb
-        aria-label="Color space thumb"
-        className={isActive ? 'MuiColorInput-Thumb-active' : ''}
+      <Thumb
+        className={joinClassNames(
+          colorInputClasses.thumb,
+          isActive && colorInputClasses.thumbActive,
+          classes?.thumb,
+          isActive && classes?.thumbActive
+        )}
         style={{
           left: `${saturationInPercent}%`,
           bottom: `${valueInPercent}%`
         }}
-      />
-    </Styled.Space>
+      >
+        <AxisInput
+          aria-label="Saturation"
+          aria-valuetext={`${Math.round(saturationInPercent)}%`}
+          {...saturationInputProps}
+          ref={handleSaturationInputRef}
+          type="range"
+          value={Math.round(saturationInPercent)}
+          onChange={(event) => {
+            onChange({ s: event.target.valueAsNumber / PERCENT, v: hsv.v })
+          }}
+        />
+        <AxisInput
+          tabIndex={-1}
+          aria-label="Brightness"
+          aria-orientation="vertical"
+          aria-valuetext={`${Math.round(valueInPercent)}%`}
+          {...brightnessInputProps}
+          type="range"
+          value={Math.round(valueInPercent)}
+          onChange={(event) => {
+            onChange({ s: hsv.s, v: event.target.valueAsNumber / PERCENT })
+          }}
+        />
+      </Thumb>
+    </Space>
   )
 }
