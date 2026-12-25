@@ -3,7 +3,7 @@ import { action } from 'storybook/actions'
 import Button from '@mui/material/Button'
 import preview from '@storybook-config/preview'
 import {
-  type MuiColorButtonProps,
+  type MuiColorInputButtonProps,
   MuiColorInput,
   type MuiColorInputProps,
   type MuiColorInputValue
@@ -14,7 +14,7 @@ const meta = preview.meta({
   component: MuiColorInput
 })
 
-type ControlledColorInputProps = Partial<MuiColorInputProps>
+type ControlledColorInputProps = MuiColorInputProps
 
 const ControlledColorInput = (props: ControlledColorInputProps) => {
   const [value, setValue] = React.useState<MuiColorInputValue>('#1976d2')
@@ -32,9 +32,9 @@ const ControlledColorInput = (props: ControlledColorInputProps) => {
   )
 }
 
-type CustomAdornmentProps = MuiColorButtonProps
+type CustomColorButtonProps = MuiColorInputButtonProps
 
-const CustomAdornment = ({ onClick, bgColor }: CustomAdornmentProps) => {
+const CustomColorButton = ({ onClick, bgColor }: CustomColorButtonProps) => {
   return (
     <Button sx={{ backgroundColor: bgColor }} onClick={onClick}>
       Pick
@@ -56,6 +56,11 @@ export const EndAdornment = meta.story({
 
 export const CustomButton = meta.story({
   render: () => {
-    return <ControlledColorInput format="hex" Adornment={CustomAdornment} />
+    return (
+      <ControlledColorInput
+        format="hex"
+        slots={{ colorButton: CustomColorButton }}
+      />
+    )
   }
 })

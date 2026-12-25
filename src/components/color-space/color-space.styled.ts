@@ -1,5 +1,6 @@
 import type React from 'react'
 import { styled } from '@mui/material/styles'
+import { colorInputClasses } from '@shared/constants/classes'
 
 export const Space: React.ComponentType<React.ComponentProps<'div'>> = styled(
   'div'
@@ -30,7 +31,7 @@ export const Thumb: React.ComponentType<React.ComponentProps<'div'>> = styled(
     }
   },
 
-  '&.MuiColorInput-Thumb-active': {
+  [`&.${colorInputClasses.thumbActive}`]: {
     boxShadow: '0 0 0 8px rgb(255 255 255 / 0.16)'
   },
 

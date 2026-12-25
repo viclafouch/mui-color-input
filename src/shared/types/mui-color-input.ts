@@ -1,32 +1,20 @@
-import type {
-  ColorButtonElement,
-  ColorButtonProps
-} from '@components/color-button/color-button'
+import type React from 'react'
 import type {
   ColorFormats,
   ColorInput as MuiColorInputValue
 } from '@ctrl/tinycolor'
-import type { PopoverProps as MuiPopoverProps } from '@mui/material/Popover'
-import type { TextFieldProps as MuiTextFieldProps } from '@mui/material/TextField'
+import type { ButtonProps } from '@mui/material/Button'
+import type { PopoverProps } from '@mui/material/Popover'
+import type { SliderProps } from '@mui/material/Slider'
+import type { TextFieldProps } from '@mui/material/TextField'
+import type { MuiColorInputClasses } from '@shared/constants/classes'
+import type { SlotPropsOf } from '@shared/helpers/slots'
+
+export type { MuiColorInputValue }
 
 export type MuiColorInputFormat = Extract<
   'hex' | 'rgb' | 'hex8' | 'hsl' | 'hsv',
   ColorFormats
->
-
-export type { ColorButtonProps as MuiColorButtonProps, MuiColorInputValue }
-
-type PopoverProps = Omit<MuiPopoverProps, 'anchorEl' | 'open' | 'children'>
-
-type TextFieldProps = Omit<
-  MuiTextFieldProps,
-  | 'onChange'
-  | 'select'
-  | 'type'
-  | 'multiline'
-  | 'defaultValue'
-  | 'inputProps'
-  | 'InputProps'
 >
 
 export type MuiColorInputColors = {
@@ -37,15 +25,70 @@ export type MuiColorInputColors = {
   hex8: string
 }
 
-// oxlint-disable-next-line typescript/consistent-type-definitions -- a consumer extends this interface through declaration merging
-export interface MuiColorInputProps extends TextFieldProps {
-  value: MuiColorInputValue
-  adornmentPosition?: 'start' | 'end'
-  Adornment?: ColorButtonElement
+export type MuiColorInputButtonProps = Omit<ButtonProps, 'children'> & {
+  bgColor: string
+  isBgColorValid: boolean
+  ownerState: MuiColorInputOwnerState
+}
+
+type BaseTextFieldProps = Omit<
+  TextFieldProps,
+  | 'classes'
+  | 'defaultValue'
+  | 'inputProps'
+  | 'InputProps'
+  | 'multiline'
+  | 'onChange'
+  | 'select'
+  | 'slotProps'
+  | 'slots'
+  | 'type'
+  | 'value'
+>
+
+type AxisInputProps = Omit<
+  React.ComponentProps<'input'>,
+  'onChange' | 'type' | 'value'
+>
+
+type ColorSliderProps = Omit<
+  SliderProps,
+  'defaultValue' | 'max' | 'min' | 'onChange' | 'value'
+>
+
+export type MuiColorInputProps = BaseTextFieldProps & {
+  value?: MuiColorInputValue
+  defaultValue?: MuiColorInputValue
   fallbackValue?: MuiColorInputValue
   format?: MuiColorInputFormat
+  adornmentPosition?: 'start' | 'end'
   disablePopover?: boolean
-  isAlphaHidden?: boolean
+  hideAlpha?: boolean
+  classes?: Partial<MuiColorInputClasses>
   onChange?: (value: string, colors: MuiColorInputColors) => void
-  PopoverProps?: PopoverProps
+  slots?: TextFieldProps['slots'] & {
+    colorButton?: React.JSXElementConstructor<MuiColorInputButtonProps>
+  }
+  slotProps?: TextFieldProps['slotProps'] & {
+    colorButton?: SlotPropsOf<ButtonProps, MuiColorInputOwnerState>
+    popover?: SlotPropsOf<
+      Partial<
+        Omit<PopoverProps, 'anchorEl' | 'children' | 'keepMounted' | 'open'>
+      >,
+      MuiColorInputOwnerState
+    >
+    saturationInput?: SlotPropsOf<AxisInputProps, MuiColorInputOwnerState>
+    brightnessInput?: SlotPropsOf<AxisInputProps, MuiColorInputOwnerState>
+    hueSlider?: SlotPropsOf<ColorSliderProps, MuiColorInputOwnerState>
+    alphaSlider?: SlotPropsOf<ColorSliderProps, MuiColorInputOwnerState>
+  }
+}
+
+export type MuiColorInputOwnerState = MuiColorInputProps & {
+  format: MuiColorInputFormat
+  adornmentPosition: 'start' | 'end'
+  disabled: boolean
+  disablePopover: boolean
+  hideAlpha: boolean
+  isOpen: boolean
 }

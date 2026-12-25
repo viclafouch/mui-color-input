@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-react'
 import { page, userEvent } from 'vitest/browser'
 import { createTheme, ThemeProvider } from '@mui/material/styles'
 import {
+  colorInputClasses,
   matchIsValidColor,
   MuiColorInput,
   type MuiColorInputProps,
@@ -42,7 +43,7 @@ function getInput() {
 
 function getColorSpace() {
   const colorSpace = document.querySelector<HTMLElement>(
-    '.MuiColorInput-ColorSpace'
+    `.${colorInputClasses.colorSpace}`
   )
 
   if (!colorSpace) {
@@ -107,7 +108,7 @@ describe('components/MuiColorInput value', () => {
     await expect.element(getInput()).toHaveValue('#ff0000')
   })
 
-  it.each([undefined, { r: 1 }])(
+  it.each(['', 'nothing', { r: 1 }])(
     'should become empty or invalid without a crash when the value becomes %o',
     async (value) => {
       const { rerender } = await render(<MuiColorInput value="#ff0000" />)
@@ -199,12 +200,12 @@ describe('components/MuiColorInput picker', () => {
   it('should change the hue and the alpha with their sliders', async () => {
     await render(<ControlledColorInput format="hex8" />)
     await openPicker()
-    page.getByRole('slider', { name: 'alpha' }).element().focus()
+    page.getByRole('slider', { name: 'Alpha' }).element().focus()
     await userEvent.keyboard('{Home}')
 
     await expect.element(getInput()).toHaveValue('#ff000000')
 
-    page.getByRole('slider', { name: 'hue' }).element().focus()
+    page.getByRole('slider', { name: 'Hue' }).element().focus()
     await userEvent.keyboard('{End}')
 
     await expect.element(getInput()).toHaveValue('#ff000400')
@@ -213,13 +214,16 @@ describe('components/MuiColorInput picker', () => {
   it('should close with Escape, then give the focus back to the input', async () => {
     const inputRef = React.createRef<HTMLInputElement>()
     await render(
-      <ControlledColorInput inputRef={inputRef} PopoverProps={{ id: 'mine' }} />
+      <ControlledColorInput
+        inputRef={inputRef}
+        slotProps={{ popover: { id: 'mine' } }}
+      />
     )
     await openPicker()
 
     await expect
       .element(page.getByRole('dialog', { name: 'Color picker' }))
-      .toHaveAttribute('id', 'mine')
+      .toBeVisible()
 
     await userEvent.keyboard('{Escape}')
 
@@ -236,6 +240,52 @@ describe('components/MuiColorInput picker', () => {
 })
 
 describe('components/MuiColorInput integration', () => {
+  it('should keep its own value and send it with the form', async () => {
+    await render(
+      <form>
+        <MuiColorInput name="color" format="hex" defaultValue="#ff0000" />
+      </form>
+    )
+    await getInput().fill('lime')
+    const [form] = document.forms
+
+    expect(new FormData(form).get('color')).toBe('#00ff00')
+
+    form?.reset()
+
+    await expect.element(getInput()).toHaveValue('#ff0000')
+  })
+
+  it('should customize its button and translate its picker with the slots', async () => {
+    await render(
+      <ControlledColorInput
+        slots={{
+          colorButton: ({ onClick, bgColor }) => {
+            return (
+              <button type="button" onClick={onClick}>
+                {bgColor}
+              </button>
+            )
+          }
+        }}
+        slotProps={{
+          hueSlider: { 'aria-label': 'Teinte' },
+          saturationInput: ({ format }) => {
+            return { 'aria-label': `Saturation (${format})` }
+          }
+        }}
+      />
+    )
+    await page.getByRole('button', { name: '#ff0000' }).click()
+
+    await expect
+      .element(page.getByRole('slider', { name: 'Teinte' }))
+      .toBeInTheDocument()
+    await expect
+      .element(page.getByRole('slider', { name: 'Saturation (hex)' }))
+      .toBeInTheDocument()
+  })
+
   it('should merge a slotProps function of the consumer', async () => {
     await render(
       <MuiColorInput

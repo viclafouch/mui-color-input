@@ -8,10 +8,13 @@ export function buildValueFromTinyColor(
   tinyColor: TinyColor,
   format: MuiColorInputFormat
 ): string {
-  return tinyColor.isValid
-    ? tinyColor.toString(format)
-    : // oxlint-disable-next-line typescript/no-base-to-string -- onChange already sends this string for an invalid color object
-      tinyColor.originalInput.toString()
+  if (tinyColor.isValid) {
+    return tinyColor.toString(format)
+  }
+
+  const { originalInput } = tinyColor
+
+  return typeof originalInput === 'string' ? originalInput : ''
 }
 
 export function buildColors(value: string): MuiColorInputColors {

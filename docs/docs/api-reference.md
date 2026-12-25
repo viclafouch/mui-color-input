@@ -9,7 +9,7 @@ This article discusses the API and props of **MuiColorInput**. Props are defined
 ## `value`
 
 - Type: `MuiColorInputValue`
-- Required: `true`
+- Required: `false`
 
 The string parsing is very permissive. It is meant to make typing a color as input as easy as possible. All commas, percentages, parenthesis are optional, and most input allow either 0-1, 0%-100%, or 0-n (where n is either 100, 255, or 360 depending on the value).
 
@@ -74,7 +74,6 @@ The callback gives you **2 parameters**:
 Example:
 
 ```tsx
-
 const handleChange = (color, colors) => {
   /**
   color: "#ffffff"
@@ -89,6 +88,17 @@ const handleChange = (color, colors) => {
 }
 
 <MuiColorInput onChange={handleChange} />
+```
+
+## `defaultValue`
+
+- Type: `MuiColorInputValue`
+- Default: `''`
+
+The first value of a component that keeps its own value, without [`value`](#value).
+
+```tsx
+<MuiColorInput name="color" defaultValue={'#1976d2'} />
 ```
 
 ## `format`
@@ -125,7 +135,7 @@ A fallback color [value](#value) that replaces an invalid color when the input l
 <MuiColorInput fallbackValue={{ h: 0, s: 100, v: 100 }} />
 ```
 
-## `isAlphaHidden`
+## `hideAlpha`
 
 - Default: `false`
 - Type: `boolean`
@@ -134,7 +144,7 @@ A fallback color [value](#value) that replaces an invalid color when the input l
 Whether to hide the slider of the color's alpha channel.
 
 ```tsx
-<MuiColorInput isAlphaHidden />
+<MuiColorInput hideAlpha />
 ```
 
 ## `adornmentPosition`
@@ -161,39 +171,6 @@ Whether to disable the color picker popover. When set to `true`, clicking the co
 <MuiColorInput disablePopover />
 ```
 
-## `Adornment`
+## `slots`, `slotProps`, `classes`
 
-- Default: `MuiColorInputButton`
-- Type: `(props: MuiColorButtonProps) => React.ReactNode`
-- Required: `false`
-
-A custom component to replace the default color button adornment. To translate the name of the default one, wrap it:
-
-```tsx
-const FrenchButton = (props) => {
-  return <MuiColorInputButton {...props} aria-label="Ouvrir le sélecteur de couleur" />
-}
-```
-
-Or replace it:
-
-```tsx
-const MyCustomButton = ({ bgColor, isBgColorValid, disablePopover, ...buttonProps }) => {
-  return <button type="button" {...buttonProps} style={{ backgroundColor: bgColor }} />
-}
-
-<MuiColorInput Adornment={MyCustomButton} />
-```
-
-## `PopoverProps`
-
-- Default: `undefined`
-- Type: `PopoverProps`
-- Required: `false`
-
-Props passed to the MUI [Popover](https://mui.com/material-ui/api/popover/) component (except `anchorEl`, `open`, and `children` which are managed internally).
-
-```tsx
-<MuiColorInput PopoverProps={{ anchorOrigin: { vertical: 'bottom', horizontal: 'left' } }} />
-```
-
+See [Customization](/docs/css/).

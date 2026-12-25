@@ -6,7 +6,7 @@ sidebar_position: 6
 
 This package is written in **TypeScript**. So you don't need to create your own types. Here an example if you use **TypeScript**.
 
-**Nota bene**: Props are defined within the `MuiColorInputProps` interface.
+**Nota bene**: Props are defined within the `MuiColorInputProps` type.
 
 ```tsx
 import React from 'react'

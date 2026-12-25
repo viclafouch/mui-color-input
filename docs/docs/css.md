@@ -2,43 +2,82 @@
 sidebar_position: 5
 ---
 
-# CSS
+# Customization
 
-Like any component, if you want to override a component's styles using custom classes, you can use the `className` prop.
+`MuiColorInput` follows the conventions of [the MUI components](https://mui.com/material-ui/customization/overriding-component-structure/): the same `slots`, `slotProps`, `classes`, `sx` and theme keys.
+
+## Slots
+
+| Slot | Element | `slotProps` | `slots` | Class | Theme |
+| --- | --- | --- | --- | --- | --- |
+| `root` | The root element, a [TextField](https://mui.com/material-ui/api/text-field/) | | | `.MuiColorInput-root` | yes |
+| `colorButton` | The [Button](https://mui.com/material-ui/api/button/) that opens the picker | yes | yes | `.MuiColorInput-colorButton` | yes |
+| `popover` | The [Popover](https://mui.com/material-ui/api/popover/) of the picker | yes |  | `.MuiColorInput-popover` | yes |
+| `hueSlider` | The [Slider](https://mui.com/material-ui/api/slider/) of the hue | yes |  | `.MuiColorInput-hueSlider` | yes |
+| `alphaSlider` | The [Slider](https://mui.com/material-ui/api/slider/) of the alpha channel | yes |  | `.MuiColorInput-alphaSlider` | yes |
+| `saturationInput` | The hidden range input of the saturation | yes |  |  |  |
+| `brightnessInput` | The hidden range input of the brightness | yes |  |  |  |
+| `colorSpace` | The area of the saturation and the brightness |  |  | `.MuiColorInput-colorSpace` |  |
+| `thumb` | The thumb of that area |  |  | `.MuiColorInput-thumb` |  |
+
+The slots of the [TextField](https://mui.com/material-ui/api/text-field/#slots) itself work too: `input`, `htmlInput`, `inputLabel` and `formHelperText`.
+
+One more class marks a state:
+
+- `.MuiColorInput-thumbActive`: The thumb, while the user drags it.
+
+## `slotProps`
+
+The props of a slot, as an object or as a function. The function receives the `ownerState`: the props of the component and its state. Here, it also holds `isOpen`.
 
 ```jsx
-<MuiColorInput className="my-class-name" />
+<MuiColorInput
+  slotProps={{
+    colorButton: { 'aria-label': 'Ouvrir le sélecteur de couleur' },
+    popover: { slotProps: { paper: { 'aria-label': 'Sélecteur de couleur' } } },
+    saturationInput: { 'aria-label': 'Saturation' },
+    brightnessInput: { 'aria-label': 'Luminosité' },
+    hueSlider: { 'aria-label': 'Teinte' },
+    alphaSlider: { 'aria-label': 'Opacité' }
+  }}
+/>
 ```
 
-Then, you can use the different global class names (see below) to target an element of `MuiColorInput`.
+## `slots`
 
-| 	Global class                            | Description                                                                                                                   |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `.MuiColorInput-TextField`                        | 	Styles applied to the root element.                                                                                                                   |
-| `.MuiColorInput-Button`                        | 	Styles applied to the [Button](https://mui.com/material-ui/api/button/) component                                                                                                                  |
-| `.MuiColorInput-Popover`                        | 	Styles applied to the [Popover](https://mui.com/material-ui/api/popover/) component
-| `.MuiColorInput-ColorSpace`                        | 	Styles applied to the ColorSpace component                                                                                                                  |
-| `.MuiColorInput-HueSlider`                      | 	Styles applied to the Hue [Slider](https://mui.com/material-ui/api/slider/)
-| `.MuiColorInput-AlphaSlider`                            | 	Styles applied to the Alpha [Slider](https://mui.com/material-ui/api/slider/)           |
+A component that replaces the one of a slot. It receives the props of the slot and its `ownerState`, except for an icon, which receives the props of an [SvgIcon](https://mui.com/material-ui/api/svg-icon/).
 
-
-The popover and what it holds are rendered at the end of the page, outside of the root element: style them with a global stylesheet, or with the [theme](#theme).
-
-## Example with styled-component / emotion
+A `colorButton` slot receives the props of a button, and `bgColor` and `isBgColorValid`:
 
 ```jsx
-import { styled } from 'styled-components' // or emotion
-import { MuiColorInput } from 'mui-color-input'
+const TextButton = ({ bgColor, isBgColorValid, ownerState, ...buttonProps }) => (
+  <Button {...buttonProps} sx={{ color: bgColor }}>
+    Pick
+  </Button>
+)
 
-const MuiColorInputStyled = styled(MuiColorInput)`
-  & .MuiColorInput-Button {
-    border-radius: 50%;
+<MuiColorInput slots={{ colorButton: TextButton }} />
+```
+
+## Classes
+
+Target a class name, or take it from the exported `colorInputClasses`:
+
+```jsx
+import { styled } from '@mui/material/styles'
+import { MuiColorInput, colorInputClasses } from 'mui-color-input'
+
+const StyledMuiColorInput = styled(MuiColorInput)({
+  [`& .${colorInputClasses.colorButton}`]: {
+    opacity: 0.8
   }
-`
+})
+```
 
-function MyComponent() {
-  return <MuiColorInputStyled />
-}
+To add your own classes to the slots, with Tailwind CSS for example, use the `classes` prop:
+
+```jsx
+<MuiColorInput classes={{ root: 'my-root', colorButton: 'my-class' }} />
 ```
 
 ## Theme
@@ -53,10 +92,10 @@ const theme = createTheme({
     MuiColorInput: {
       defaultProps: { format: 'hex' },
       styleOverrides: {
-        root: { maxWidth: 300 },
-        button: { borderRadius: '50%' },
-        popover: { marginBlockStart: 8 }
-      }
+        root: { maxWidth: 400 },
+        colorButton: { borderRadius: '50%' }
+      },
+      variants: [{ props: { disablePopover: true }, style: { maxWidth: 200 } }]
     }
   }
 })
@@ -70,7 +109,7 @@ import type { MuiColorInputProps } from 'mui-color-input'
 
 declare module '@mui/material/styles' {
   interface ComponentNameToClassKey {
-    MuiColorInput: 'root' | 'button' | 'popover'
+    MuiColorInput: 'root' | 'colorButton' | 'popover' | 'hueSlider' | 'alphaSlider'
   }
 
   interface ComponentsPropsList {
@@ -80,7 +119,7 @@ declare module '@mui/material/styles' {
   interface Components {
     MuiColorInput?: {
       defaultProps?: ComponentsPropsList['MuiColorInput']
-      styleOverrides?: ComponentsOverrides<Theme>['MuiColorInput']
+      styleOverrides?: ComponentsOverrides<Omit<Theme, 'components'>>['MuiColorInput']
       variants?: ComponentsVariants['MuiColorInput']
     }
   }

@@ -4,36 +4,44 @@ import React from 'react'
 import { ColorButton } from '@components/color-button/color-button'
 import { ColorPopoverBody } from '@components/color-popover-body/color-popover-body'
 import { ColorPopover } from '@components/color-popover/color-popover'
+import { HiddenInput } from '@components/hidden-input/hidden-input'
 import { TinyColor } from '@ctrl/tinycolor'
 import InputAdornment from '@mui/material/InputAdornment'
-import type { PopoverProps } from '@mui/material/Popover'
 import { useThemeProps } from '@mui/material/styles'
-import { mergeSlotProps, useForkRef } from '@mui/material/utils'
-import { FORMAT_FALLBACK } from '@shared/constants/fallback'
+import { mergeSlotProps, useControlled, useForkRef } from '@mui/material/utils'
+import { colorInputClasses } from '@shared/constants/classes'
 import {
   buildColors,
   buildValueFromTinyColor,
   stringifyInputValue
 } from '@shared/helpers/format'
+import { joinClassNames, resolveSlotProps } from '@shared/helpers/slots'
+import { useFormReset } from '@shared/hooks/use-form-reset'
 import { useInputValue } from '@shared/hooks/use-input-value'
-import type { MuiColorInputProps } from '@shared/types/mui-color-input'
+import type {
+  MuiColorInputOwnerState,
+  MuiColorInputProps,
+  MuiColorInputValue
+} from '@shared/types/mui-color-input'
 import { Root } from './mui-color-input.styled'
 
 export const MuiColorInput = (inProps: MuiColorInputProps) => {
   const props = useThemeProps({ props: inProps, name: 'MuiColorInput' })
   const {
-    value,
-    format = FORMAT_FALLBACK,
+    value: valueFromProps,
+    defaultValue = '',
+    name,
+    fallbackValue,
+    format = 'rgb',
     onChange,
     onBlur,
     adornmentPosition = 'start',
-    PopoverProps: { onClose, ...restPopoverProps } = {},
-    Adornment = ColorButton,
-    fallbackValue,
-    isAlphaHidden,
     disablePopover = false,
+    hideAlpha = false,
     disabled = false,
+    classes,
     className,
+    slots,
     slotProps,
     ref,
     inputRef: inputRefFromProps,
@@ -43,92 +51,81 @@ export const MuiColorInput = (inProps: MuiColorInputProps) => {
   const inputRef = React.useRef<HTMLInputElement>(null)
   const handleRootRef = useForkRef(rootRef, ref)
   const handleInputRef = useForkRef(inputRef, inputRefFromProps)
-  const generatedId = React.useId()
-  const popoverId = restPopoverProps.id ?? generatedId
+  const popoverId = React.useId()
   const [anchorEl, setAnchorEl] = React.useState<HTMLDivElement | null>(null)
-  const currentTinyColor = new TinyColor(value, { format })
+  const [value, setValue] = useControlled<MuiColorInputValue>({
+    controlled: valueFromProps,
+    default: defaultValue,
+    name: 'MuiColorInput',
+    state: 'value'
+  })
   const { inputValue, setInputValue, setPreviousValue } = useInputValue(
     value,
     format
   )
+  const color = new TinyColor(value, { format })
   const isOpen = anchorEl !== null
+  const ownerState: MuiColorInputOwnerState = {
+    ...props,
+    format,
+    adornmentPosition,
+    disablePopover,
+    hideAlpha,
+    disabled,
+    isOpen
+  }
+  const ColorButtonSlot = slots?.colorButton ?? ColorButton
+  const colorButtonProps = resolveSlotProps(slotProps?.colorButton, ownerState)
+
+  useFormReset(inputRef, () => {
+    setValue(defaultValue)
+  })
 
   const updateValue = (newValue: string) => {
     setPreviousValue(newValue)
+    setValue(newValue)
     onChange?.(newValue, buildColors(newValue))
+  }
+
+  const updateInput = (newInputValue: string) => {
+    setInputValue(newInputValue)
+    updateValue(newInputValue)
   }
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const newInputValue = event.target.value
     setInputValue(newInputValue)
-    updateValue(
-      newInputValue === ''
-        ? ''
-        : buildValueFromTinyColor(new TinyColor(newInputValue), format)
-    )
+    updateValue(buildValueFromTinyColor(new TinyColor(newInputValue), format))
   }
 
   const handleBlur = (event: React.FocusEvent<HTMLInputElement>) => {
     onBlur?.(event)
-    const typedTinyColor = new TinyColor(inputValue)
+    const typedColor = new TinyColor(inputValue)
 
-    if (typedTinyColor.isValid) {
-      if (typedTinyColor.format !== format) {
-        setInputValue(buildValueFromTinyColor(typedTinyColor, format))
+    if (typedColor.isValid) {
+      if (typedColor.format !== format) {
+        setInputValue(buildValueFromTinyColor(typedColor, format))
       }
     } else if (inputValue !== '' && fallbackValue) {
-      const newValue = buildValueFromTinyColor(
-        new TinyColor(fallbackValue),
-        format
-      )
-      setInputValue(newValue)
-      updateValue(newValue)
+      updateInput(buildValueFromTinyColor(new TinyColor(fallbackValue), format))
     }
   }
 
-  const handlePopoverChange = (newValue: string) => {
-    setInputValue(newValue)
-    updateValue(newValue)
-  }
-
-  const handleOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.preventDefault()
-    event.stopPropagation()
-
-    if (!disabled) {
-      setAnchorEl(rootRef.current)
-    }
-  }
-
-  const handleClose: PopoverProps['onClose'] = (event, reason) => {
-    onClose?.(event, reason)
+  const handleClose = () => {
     setAnchorEl(null)
     queueMicrotask(() => {
       inputRef.current?.focus()
     })
   }
 
-  const buttonProps = disablePopover
+  const buttonAriaProps = disablePopover
     ? { component: 'span' as const, tabIndex: -1, 'aria-hidden': true }
     : {
-        onClick: handleOpen,
         'aria-label': 'Open the color picker',
         'aria-haspopup': 'dialog' as const,
         'aria-expanded': isOpen,
         'aria-controls': isOpen ? popoverId : undefined
       }
-
-  const colorButton = (
-    <InputAdornment position={adornmentPosition}>
-      <Adornment
-        {...buttonProps}
-        disabled={disabled}
-        disablePopover={disablePopover}
-        bgColor={currentTinyColor.toString()}
-        isBgColorValid={inputValue !== '' && currentTinyColor.isValid}
-      />
-    </InputAdornment>
-  )
 
   return (
     <>
@@ -136,36 +133,66 @@ export const MuiColorInput = (inProps: MuiColorInputProps) => {
         spellCheck="false"
         autoComplete="off"
         {...restTextFieldProps}
-        ownerState={props}
+        type="text"
+        ownerState={ownerState}
         ref={handleRootRef}
         inputRef={handleInputRef}
-        className={`MuiColorInput-TextField ${className || ''}`}
-        type="text"
+        className={joinClassNames(
+          colorInputClasses.root,
+          classes?.root,
+          className
+        )}
         value={stringifyInputValue(inputValue)}
         disabled={disabled}
         onChange={handleInputChange}
         onBlur={handleBlur}
+        slots={slots}
         slotProps={{
           ...slotProps,
           input: mergeSlotProps(slotProps?.input, {
-            [`${adornmentPosition}Adornment`]: colorButton
+            [`${adornmentPosition}Adornment`]: (
+              <InputAdornment position={adornmentPosition}>
+                <ColorButtonSlot
+                  {...buttonAriaProps}
+                  {...colorButtonProps}
+                  ownerState={ownerState}
+                  bgColor={color.toString()}
+                  isBgColorValid={inputValue !== '' && color.isValid}
+                  disabled={disabled || colorButtonProps?.disabled}
+                  className={joinClassNames(
+                    colorInputClasses.colorButton,
+                    classes?.colorButton,
+                    colorButtonProps?.className
+                  )}
+                  onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
+                    colorButtonProps?.onClick?.(event)
+
+                    if (!disabled && !disablePopover) {
+                      setAnchorEl(rootRef.current)
+                    }
+                  }}
+                />
+              </InputAdornment>
+            )
           })
         }}
       />
+      <HiddenInput
+        name={name}
+        value={buildValueFromTinyColor(color, format)}
+        disabled={disabled}
+      />
       {!disablePopover ? (
         <ColorPopover
-          open={isOpen}
-          position={adornmentPosition}
+          id={popoverId}
+          ownerState={ownerState}
           anchorEl={anchorEl}
           onClose={handleClose}
-          {...restPopoverProps}
-          id={popoverId}
         >
           <ColorPopoverBody
-            onChange={handlePopoverChange}
-            currentColor={currentTinyColor}
-            format={format}
-            isAlphaHidden={isAlphaHidden}
+            ownerState={ownerState}
+            color={color}
+            onChange={updateInput}
           />
         </ColorPopover>
       ) : null}
