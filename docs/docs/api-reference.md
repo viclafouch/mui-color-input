@@ -4,12 +4,14 @@ sidebar_position: 3
 
 # API Reference
 
-This article discusses the API and props of **MuiColorInput**. Props are defined within `MuiColorInputProps`.
+The props are defined within `MuiColorInputProps`.
 
 ## `value`
 
 - Type: `MuiColorInputValue`
-- Required: `false`
+- Default: `undefined`: the component keeps its own value
+
+Start a controlled value at `''`, not at `undefined`.
 
 The string parsing is very permissive. It is meant to make typing a color as input as easy as possible. All commas, percentages, parenthesis are optional, and most input allow either 0-1, 0%-100%, or 0-n (where n is either 100, 255, or 360 depending on the value).
 
@@ -63,7 +65,6 @@ Here are some examples of string input:
 
 - Default: `undefined`
 - Type: `(color: string, colors: MuiColorInputColors) => void`
-- Required: `false`
 
 Gets called once the user updates the color value.
 
@@ -87,7 +88,7 @@ const handleChange = (color, colors) => {
   **/
 }
 
-<MuiColorInput onChange={handleChange} />
+<MuiColorInput format="hex" onChange={handleChange} />
 ```
 
 ## `defaultValue`
@@ -98,14 +99,15 @@ const handleChange = (color, colors) => {
 The first value of a component that keeps its own value, without [`value`](#value).
 
 ```tsx
-<MuiColorInput name="color" defaultValue={'#1976d2'} />
+<MuiColorInput name="color" defaultValue="#1976d2" />
 ```
+
+The form receives the color in the [`format`](#format) of the component.
 
 ## `format`
 
 - Default: `"rgb"`
 - Type: `MuiColorInputFormat`
-- Required: `false`
 
 The format to use for the color [value](#value). The first parameter of `onChange` respects this format.
 
@@ -123,7 +125,6 @@ The format to use for the color [value](#value). The first parameter of `onChang
 
 - Default: `undefined`
 - Type: `MuiColorInputValue`
-- Required: `false`
 
 A fallback color [value](#value) that replaces an invalid color when the input loses the focus. Without it, the invalid text stays.
 
@@ -139,7 +140,6 @@ A fallback color [value](#value) that replaces an invalid color when the input l
 
 - Default: `false`
 - Type: `boolean`
-- Required: `false`
 
 Whether to hide the slider of the color's alpha channel.
 
@@ -151,7 +151,6 @@ Whether to hide the slider of the color's alpha channel.
 
 - Default: `"start"`
 - Type: `"start" | "end"`
-- Required: `false`
 
 The position of the color button adornment relative to the text input.
 
@@ -163,7 +162,6 @@ The position of the color button adornment relative to the text input.
 
 - Default: `false`
 - Type: `boolean`
-- Required: `false`
 
 Whether to disable the color picker popover. When set to `true`, clicking the color button will not open the popover.
 
