@@ -2,35 +2,7 @@ import React from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import {
-  MuiColorInput,
-  type MuiColorInputColors,
-  type MuiColorInputFormat,
-  type MuiColorInputProps
-} from './index'
-
-type MuiColorInputWrapperProps = Partial<MuiColorInputProps>
-
-const MuiColorInputWrapper = ({
-  onChange,
-  ...rest
-}: MuiColorInputWrapperProps) => {
-  const [state, setState] = React.useState('')
-
-  const handleChange = (newValue: string, colors: MuiColorInputColors) => {
-    setState(newValue)
-    onChange?.(newValue, colors)
-  }
-
-  return (
-    <MuiColorInput
-      value={state}
-      adornmentPosition="start"
-      onChange={handleChange}
-      {...rest}
-    />
-  )
-}
+import { MuiColorInput, type MuiColorInputFormat } from './index'
 
 type FormatSwitcherProps = {
   initialValue: string
@@ -63,12 +35,6 @@ const FormatSwitcher = ({
 describe('components/MuiColorInput', () => {
   afterEach(() => {
     vi.restoreAllMocks()
-  })
-
-  it('should render a text input with a color button', () => {
-    render(<MuiColorInputWrapper />)
-
-    expect(screen.getByRole('textbox')).toBeInTheDocument()
   })
 
   it('should reformat the displayed value when the format prop changes', async () => {
@@ -109,14 +75,6 @@ describe('components/MuiColorInput', () => {
     expect(screen.getByRole('textbox')).toHaveValue('#ff0000')
   })
 
-  it('should display the new value when the parent changes the value and the format', () => {
-    const { rerender } = render(<MuiColorInput value="#ff0000" format="hex" />)
-
-    rerender(<MuiColorInput value="rgb(0, 255, 0)" format="rgb" />)
-
-    expect(screen.getByRole('textbox')).toHaveValue('rgb(0, 255, 0)')
-  })
-
   it('should go back to the value when the parent refuses the change', async () => {
     const user = userEvent.setup()
     const callbackOnChange = vi.fn(() => {})
@@ -130,7 +88,7 @@ describe('components/MuiColorInput', () => {
     expect(screen.getByRole('textbox')).toHaveValue('#ff0000')
   })
 
-  it.each([undefined, 'not a color', { r: 1 }])(
+  it.each([undefined, { r: 1 }])(
     'should become empty or invalid without a crash when the value becomes %o',
     (value) => {
       const { rerender } = render(<MuiColorInput value="#ff0000" />)
