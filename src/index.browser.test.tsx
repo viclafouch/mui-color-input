@@ -1,4 +1,5 @@
 import React from 'react'
+import axe from 'axe-core'
 import { describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { page, userEvent } from 'vitest/browser'
@@ -63,6 +64,32 @@ function getBrightness() {
 
 async function openPicker() {
   await page.getByRole('button', { name: 'Open the color picker' }).click()
+}
+
+async function getViolations(container: Element) {
+  const results = await axe.run(container, {
+    runOnly: {
+      type: 'tag',
+      values: [
+        'wcag2a',
+        'wcag2aa',
+        'wcag2aaa',
+        'wcag21a',
+        'wcag21aa',
+        'wcag21aaa',
+        'wcag22a',
+        'wcag22aa',
+        'wcag22aaa'
+      ]
+    },
+    rules: { 'color-contrast-enhanced': { enabled: false } }
+  })
+
+  return results.violations
+}
+
+function countAnimations() {
+  return document.getAnimations().length
 }
 
 describe('components/MuiColorInput value', () => {
@@ -253,7 +280,7 @@ describe('components/MuiColorInput picker', () => {
   it('should render no button with disablePopover', async () => {
     await render(<MuiColorInput value="#ff0000" disablePopover />)
 
-    expect(page.getByRole('button').elements()).toHaveLength(0)
+    expect(page.getByRole('button')).toHaveLength(0)
   })
 })
 
@@ -349,5 +376,18 @@ describe('components/MuiColorInput integration', () => {
     expect(document.querySelector('.from-consumer')).toHaveStyle({
       opacity: '0.5'
     })
+  })
+
+  it('should meet accessibility standard WCAG 2.2 AAA, its picker too', async () => {
+    const { container } = await render(
+      <MuiColorInput label="Color" value="#ff000080" format="hex8" />
+    )
+
+    expect(await getViolations(container)).toStrictEqual([])
+
+    await openPicker()
+
+    await expect.poll(countAnimations).toBe(0)
+    expect(await getViolations(document.body)).toStrictEqual([])
   })
 })
